@@ -1,0 +1,1105 @@
+{
+  "version": "1.0.0",
+  "coordinateSystem": {
+    "up": "+Y",
+    "forward": "-Z",
+    "units": "meters"
+  },
+  "totalAssets": 59,
+  "assets": [
+    {
+      "id": "train_car_shell",
+      "path": "/assets/models/train/train_car_shell.glb",
+      "category": "train",
+      "mountType": "floor",
+      "bounds": [
+        4.6662,
+        4.0,
+        19.35
+      ],
+      "customizableMaterials": [
+        "MAT_TRIM",
+        "MAT_PRIMARY",
+        "MAT_FLOOR",
+        "MAT_WALL",
+        "MAT_GLASS",
+        "MAT_EMISSIVE",
+        "MAT_ACCENT",
+        "MAT_CEILING"
+      ],
+      "animations": [
+        "Close",
+        "Open"
+      ],
+      "surfaceY": 1.12
+    },
+    {
+      "id": "char_player",
+      "path": "/assets/models/characters/char_player.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7613,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_GEAR",
+        "MAT_BOOTS",
+        "MAT_PANTS"
+      ],
+      "animations": [
+        "AimRifle",
+        "HoldFlashlight",
+        "Idle",
+        "Interact",
+        "Walk"
+      ]
+    },
+    {
+      "id": "weapon_carbine",
+      "path": "/assets/models/characters/weapon_carbine.glb",
+      "category": "characters",
+      "mountType": "tabletop",
+      "bounds": [
+        0.052,
+        0.2625,
+        0.8725
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "tool_flashlight",
+      "path": "/assets/models/characters/tool_flashlight.glb",
+      "category": "characters",
+      "mountType": "tabletop",
+      "bounds": [
+        0.0748,
+        0.076,
+        0.245
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "char_survivor_01",
+      "path": "/assets/models/characters/char_survivor_01.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7754,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "CookStir",
+        "Eat",
+        "Idle",
+        "LookNervous",
+        "Sit",
+        "Sleep",
+        "Walk",
+        "WarmHands"
+      ]
+    },
+    {
+      "id": "char_survivor_02",
+      "path": "/assets/models/characters/char_survivor_02.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7565,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "CookStir",
+        "Eat",
+        "Idle",
+        "LookNervous",
+        "Sit",
+        "Sleep",
+        "Walk",
+        "WarmHands"
+      ]
+    },
+    {
+      "id": "char_survivor_03",
+      "path": "/assets/models/characters/char_survivor_03.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7613,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "CookStir",
+        "Eat",
+        "Idle",
+        "LookNervous",
+        "Sit",
+        "Sleep",
+        "Walk",
+        "WarmHands"
+      ]
+    },
+    {
+      "id": "char_zombie_01",
+      "path": "/assets/models/characters/char_zombie_01.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7096,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_EMISSIVE",
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "IdleLook",
+        "Investigate",
+        "PoundDoor",
+        "Shamble",
+        "SprintLunge"
+      ]
+    },
+    {
+      "id": "char_zombie_02",
+      "path": "/assets/models/characters/char_zombie_02.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7354,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_EMISSIVE",
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "IdleLook",
+        "Investigate",
+        "PoundDoor",
+        "Shamble",
+        "SprintLunge"
+      ]
+    },
+    {
+      "id": "char_zombie_03",
+      "path": "/assets/models/characters/char_zombie_03.glb",
+      "category": "characters",
+      "mountType": "floor",
+      "bounds": [
+        1.9021,
+        2.7096,
+        2.0
+      ],
+      "customizableMaterials": [
+        "MAT_FACE",
+        "MAT_SKIN",
+        "MAT_EMISSIVE",
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_PANTS",
+        "MAT_BOOTS"
+      ],
+      "animations": [
+        "IdleLook",
+        "Investigate",
+        "PoundDoor",
+        "Shamble",
+        "SprintLunge"
+      ]
+    },
+    {
+      "id": "kitchen_counter_sink",
+      "path": "/assets/models/furniture/starter/kitchen_counter_sink.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        1.28,
+        1.095,
+        0.6494
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_TRIM",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.8825
+    },
+    {
+      "id": "propane_stove_pot",
+      "path": "/assets/models/furniture/starter/propane_stove_pot.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        0.532,
+        0.335,
+        0.385
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_STEEL",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "pantry_shelf_stocked",
+      "path": "/assets/models/furniture/starter/pantry_shelf_stocked.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        1.03,
+        1.55,
+        0.41
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_TIN",
+        "MAT_ACCENT",
+        "MAT_GLASS"
+      ],
+      "animations": [],
+      "surfaceY": 1.458
+    },
+    {
+      "id": "bed_single_starter",
+      "path": "/assets/models/furniture/starter/bed_single_starter.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        0.98,
+        0.84,
+        1.99
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_SHEET",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "living_low_table",
+      "path": "/assets/models/furniture/starter/living_low_table.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        1.1,
+        0.48,
+        0.62
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.48
+    },
+    {
+      "id": "rug_starter",
+      "path": "/assets/models/furniture/starter/rug_starter.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        1.65,
+        0.022,
+        2.36
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "bench_living_cushion",
+      "path": "/assets/models/furniture/starter/bench_living_cushion.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        1.28,
+        0.515,
+        0.46
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "stool_wooden",
+      "path": "/assets/models/furniture/starter/stool_wooden.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        0.38,
+        0.4802,
+        0.38
+      ],
+      "customizableMaterials": [
+        "MAT_ACCENT",
+        "MAT_PRIMARY"
+      ],
+      "animations": [],
+      "surfaceY": 0.48
+    },
+    {
+      "id": "lantern_hanging",
+      "path": "/assets/models/furniture/starter/lantern_hanging.glb",
+      "category": "furniture/starter",
+      "mountType": "ceiling",
+      "bounds": [
+        0.2364,
+        0.4195,
+        0.24
+      ],
+      "customizableMaterials": [
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_GLASS",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "kettle",
+      "path": "/assets/models/furniture/starter/kettle.glb",
+      "category": "furniture/starter",
+      "mountType": "tabletop",
+      "bounds": [
+        0.2079,
+        0.277,
+        0.2569
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "soup_bowl_spoon",
+      "path": "/assets/models/furniture/starter/soup_bowl_spoon.glb",
+      "category": "furniture/starter",
+      "mountType": "tabletop",
+      "bounds": [
+        0.1881,
+        0.1063,
+        0.199
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_WOOD"
+      ],
+      "animations": []
+    },
+    {
+      "id": "fire_extinguisher",
+      "path": "/assets/models/furniture/starter/fire_extinguisher.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        0.2,
+        0.5025,
+        0.17
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "water_barrel_blue",
+      "path": "/assets/models/furniture/starter/water_barrel_blue.glb",
+      "category": "furniture/starter",
+      "mountType": "floor",
+      "bounds": [
+        0.596,
+        0.885,
+        0.638
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "armchair_plush",
+      "path": "/assets/models/furniture/decor/armchair_plush.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        0.82,
+        0.85,
+        0.75
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_TRIM"
+      ],
+      "animations": []
+    },
+    {
+      "id": "sofa_cozy",
+      "path": "/assets/models/furniture/decor/sofa_cozy.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        1.6,
+        0.85,
+        0.79
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_TRIM"
+      ],
+      "animations": []
+    },
+    {
+      "id": "bunk_bed_double",
+      "path": "/assets/models/furniture/decor/bunk_bed_double.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        0.9859,
+        1.72,
+        1.99
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_SHEET",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "bookshelf_tall",
+      "path": "/assets/models/furniture/decor/bookshelf_tall.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        0.96,
+        1.76,
+        0.34
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_BOOK2"
+      ],
+      "animations": [],
+      "surfaceY": 1.753
+    },
+    {
+      "id": "wood_stove_heater",
+      "path": "/assets/models/furniture/decor/wood_stove_heater.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        0.66,
+        2.285,
+        0.62
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_GLASS",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "hydroponic_grow_rack",
+      "path": "/assets/models/furniture/decor/hydroponic_grow_rack.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        1.12,
+        1.58,
+        0.48
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_POT",
+        "MAT_EMISSIVE",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "storage_trunk",
+      "path": "/assets/models/furniture/decor/storage_trunk.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        1.01,
+        0.51,
+        0.57
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.51
+    },
+    {
+      "id": "rug_round_knit",
+      "path": "/assets/models/furniture/decor/rug_round_knit.glb",
+      "category": "furniture/decor",
+      "mountType": "floor",
+      "bounds": [
+        1.712,
+        0.032,
+        1.712
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "curtain_window",
+      "path": "/assets/models/furniture/decor/curtain_window.glb",
+      "category": "furniture/decor",
+      "mountType": "wall",
+      "bounds": [
+        1.756,
+        1.144,
+        0.08
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": [
+        "Closed",
+        "Open"
+      ]
+    },
+    {
+      "id": "string_fairy_lights",
+      "path": "/assets/models/furniture/decor/string_fairy_lights.glb",
+      "category": "furniture/decor",
+      "mountType": "wall",
+      "bounds": [
+        1.8324,
+        0.2418,
+        0.0324
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "wall_poster_frame",
+      "path": "/assets/models/furniture/decor/wall_poster_frame.glb",
+      "category": "furniture/decor",
+      "mountType": "wall",
+      "bounds": [
+        0.56,
+        0.74,
+        0.036
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_GLASS"
+      ],
+      "animations": []
+    },
+    {
+      "id": "wall_spice_rack",
+      "path": "/assets/models/furniture/decor/wall_spice_rack.glb",
+      "category": "furniture/decor",
+      "mountType": "wall",
+      "bounds": [
+        0.58,
+        0.224,
+        0.1425
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_GLASS",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "wall_sconce_lamp",
+      "path": "/assets/models/furniture/decor/wall_sconce_lamp.glb",
+      "category": "furniture/decor",
+      "mountType": "wall",
+      "bounds": [
+        0.1871,
+        0.215,
+        0.235
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_GLASS",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "radio_vintage",
+      "path": "/assets/models/furniture/decor/radio_vintage.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.34,
+        0.4678,
+        0.2
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_EMISSIVE",
+        "MAT_STEEL"
+      ],
+      "animations": []
+    },
+    {
+      "id": "table_lamp",
+      "path": "/assets/models/furniture/decor/table_lamp.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.287,
+        0.365,
+        0.29
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "potted_plant_small",
+      "path": "/assets/models/furniture/decor/potted_plant_small.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.2372,
+        0.2824,
+        0.2094
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_SOIL",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "coffee_mug",
+      "path": "/assets/models/furniture/decor/coffee_mug.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.14,
+        0.105,
+        0.096
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "candle_jar",
+      "path": "/assets/models/furniture/decor/candle_jar.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.0945,
+        0.1172,
+        0.096
+      ],
+      "customizableMaterials": [
+        "MAT_GLASS",
+        "MAT_PRIMARY",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "stack_of_books",
+      "path": "/assets/models/furniture/decor/stack_of_books.glb",
+      "category": "furniture/decor",
+      "mountType": "tabletop",
+      "bounds": [
+        0.246,
+        0.121,
+        0.1997
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_PAGES",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.121
+    },
+    {
+      "id": "track_segment_straight",
+      "path": "/assets/models/world/track_segment_straight.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        3.1,
+        0.3625,
+        4.0
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_WOOD",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.3625
+    },
+    {
+      "id": "pine_tree_snowy_01",
+      "path": "/assets/models/world/pine_tree_snowy_01.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        2.7759,
+        5.7188,
+        2.8473
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "pine_tree_snowy_02",
+      "path": "/assets/models/world/pine_tree_snowy_02.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        2.058,
+        4.3772,
+        2.1109
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "pine_tree_snowy_03",
+      "path": "/assets/models/world/pine_tree_snowy_03.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        3.4459,
+        7.0062,
+        3.5345
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "telegraph_pole",
+      "path": "/assets/models/world/telegraph_pole.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        1.55,
+        6.2,
+        0.295
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_SNOW",
+        "MAT_ACCENT",
+        "MAT_GLASS"
+      ],
+      "animations": []
+    },
+    {
+      "id": "snow_drift_mound",
+      "path": "/assets/models/world/snow_drift_mound.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        3.67,
+        0.456,
+        2.28
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY"
+      ],
+      "animations": []
+    },
+    {
+      "id": "station_platform_concrete",
+      "path": "/assets/models/world/station_platform_concrete.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        3.36,
+        0.987,
+        6.04
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": [],
+      "surfaceY": 0.96
+    },
+    {
+      "id": "station_canopy_roof",
+      "path": "/assets/models/world/station_canopy_roof.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        3.0627,
+        3.3452,
+        6.22
+      ],
+      "customizableMaterials": [
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "ticket_booth_ruined",
+      "path": "/assets/models/world/ticket_booth_ruined.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        2.55,
+        2.7257,
+        2.2378
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_GLASS",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "freight_container_rusted",
+      "path": "/assets/models/world/freight_container_rusted.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        2.45,
+        2.63,
+        6.0902
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "fuel_depot_tank",
+      "path": "/assets/models/world/fuel_depot_tank.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        1.9183,
+        2.53,
+        3.805
+      ],
+      "customizableMaterials": [
+        "MAT_ACCENT",
+        "MAT_PRIMARY",
+        "MAT_DARK",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "logging_cabin_shack",
+      "path": "/assets/models/world/logging_cabin_shack.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        4.5728,
+        4.025,
+        4.9
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_EMISSIVE",
+        "MAT_SNOW"
+      ],
+      "animations": []
+    },
+    {
+      "id": "station_lamp_post",
+      "path": "/assets/models/world/station_lamp_post.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        0.4727,
+        4.0605,
+        1.0
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_GLASS",
+        "MAT_EMISSIVE"
+      ],
+      "animations": []
+    },
+    {
+      "id": "wooden_pallet",
+      "path": "/assets/models/world/wooden_pallet.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        1.2,
+        0.14,
+        1.0
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY"
+      ],
+      "animations": [],
+      "surfaceY": 0.14
+    },
+    {
+      "id": "loot_fuel_jerrycan",
+      "path": "/assets/models/world/loot_fuel_jerrycan.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        0.18,
+        0.4878,
+        0.34
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": []
+    },
+    {
+      "id": "loot_supply_crate",
+      "path": "/assets/models/world/loot_supply_crate.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        0.68,
+        0.48,
+        0.54
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.48
+    },
+    {
+      "id": "loot_furniture_crate",
+      "path": "/assets/models/world/loot_furniture_crate.glb",
+      "category": "world",
+      "mountType": "floor",
+      "bounds": [
+        1.12,
+        0.79,
+        0.8675
+      ],
+      "customizableMaterials": [
+        "MAT_PRIMARY",
+        "MAT_ACCENT"
+      ],
+      "animations": [],
+      "surfaceY": 0.78
+    }
+  ]
+}

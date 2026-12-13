@@ -39,9 +39,9 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.7582,
-        0.3987
+        0.5186,
+        1.72,
+        0.3739
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -110,15 +110,16 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.7278,
-        0.4343
+        0.5186,
+        1.7045,
+        0.4184
       ],
       "customizableMaterials": [
         "MAT_SKIN",
         "MAT_PRIMARY",
-        "MAT_ACCENT",
+        "MAT_FUR",
         "MAT_HAIR",
+        "MAT_ACCENT",
         "MAT_PANTS",
         "MAT_BOOTS",
         "MAT_FACE_ATLAS"
@@ -148,13 +149,15 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.7472,
-        0.4138
+        0.5186,
+        1.707,
+        0.355
       ],
       "customizableMaterials": [
         "MAT_SKIN",
         "MAT_PRIMARY",
+        "MAT_FUR",
+        "MAT_HAIR",
         "MAT_ACCENT",
         "MAT_BOOTS",
         "MAT_PANTS",
@@ -185,9 +188,9 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.799,
-        0.4295
+        0.5186,
+        1.766,
+        0.3797
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -223,9 +226,9 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.698,
-        0.4446
+        0.5186,
+        1.6529,
+        0.3612
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -256,13 +259,15 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.6828,
-        0.4252
+        0.5186,
+        1.6685,
+        0.4184
       ],
       "customizableMaterials": [
         "MAT_SKIN",
         "MAT_PRIMARY",
+        "MAT_FUR",
+        "MAT_HAIR",
         "MAT_ACCENT",
         "MAT_PANTS",
         "MAT_BOOTS",
@@ -288,9 +293,9 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        0.736,
-        1.698,
-        0.4446
+        0.5186,
+        1.6529,
+        0.3612
       ],
       "customizableMaterials": [
         "MAT_SKIN",

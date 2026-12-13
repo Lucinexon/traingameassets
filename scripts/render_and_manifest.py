@@ -343,15 +343,19 @@ def main():
 
             # Verify animated NLA pose + Head-bone tracking of Face_Neutral!
             pose_map = {
-                "char_player": ("AimRifle", 12),
-                "char_survivor_01": ("Sit", 12),
-                "char_zombie_01": ("SprintLunge", 12),
+                "char_player": [("AimRifle", 12), ("Walk", 1), ("HoldFlashlight", 12), ("Interact", 12)],
+                "char_survivor_01": [("Sit", 12), ("Walk", 1), ("WarmHands", 12), ("CookStir", 12)],
+                "char_zombie_01": [("SprintLunge", 12), ("Shamble", 1), ("PoundDoor", 10), ("IdleLook", 12)],
             }
-            clip_n, fr = pose_map[model_id]
-            activate_nla_pose(imported, clip_n, frame=fr)
-            frame_camera(cam, mn, mx, Vector((0.75, 1.0, 0.35)), zoom_factor=0.75)
-            scene.render.filepath = os.path.join(tiles_dir, f"characters__{model_id}__{clip_n}.png")
-            bpy.ops.render.render(write_still=True)
+            for idx_p, (clip_n, fr) in enumerate(pose_map[model_id]):
+                activate_nla_pose(imported, clip_n, frame=fr)
+                frame_camera(cam, mn, mx, Vector((0.82, 1.0, 0.32)), zoom_factor=0.78)
+                if idx_p == 0:
+                    scene.render.filepath = os.path.join(tiles_dir, f"characters__{model_id}__{clip_n}.png")
+                    bpy.ops.render.render(write_still=True)
+                scene.render.filepath = os.path.join(tiles_dir, f"animations__{model_id}__{clip_n}.png")
+                bpy.ops.render.render(write_still=True)
+
             # Reset back to rest pose for head expression closeups
             for o in imported:
                 if o.animation_data:
@@ -365,11 +369,13 @@ def main():
             bpy.context.view_layer.update()
 
         # Render close-up face expression verification tiles for characters!
-        if model_id in ("char_player", "char_survivor_01", "char_zombie_01"):
-            head_mn = Vector((-0.24, -0.22, 1.28))
-            head_mx = Vector((0.24, 0.28, 1.72))
-            frame_camera(cam, head_mn, head_mx, Vector((0.12, 1.0, 0.06)), zoom_factor=0.72)
+        if model_id in ("char_player", "char_survivor_01", "char_zombie_01", "char_survivor_02", "char_survivor_03"):
+            head_mn = Vector((-0.23, -0.22, 1.29))
+            head_mx = Vector((0.23, 0.28, 1.73))
+            frame_camera(cam, head_mn, head_mx, Vector((0.14, 1.0, 0.06)), zoom_factor=0.72)
             expr_names = sidecar.get(model_id, {}).get("faceExpressions", [])
+            if model_id in ("char_survivor_02", "char_survivor_03"):
+                expr_names = [e for e in expr_names if e in ("Neutral", "Happy")]
             for ex in expr_names:
                 set_face_expression(imported, ex)
                 scene.render.filepath = os.path.join(tiles_dir, f"expressions__{model_id}__{ex}.png")

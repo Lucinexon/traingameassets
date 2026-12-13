@@ -215,11 +215,27 @@ def make_skin_material(name: str, skin_path: str):
     mat.use_nodes = True
     nt = mat.node_tree
     bsdf = nt.nodes.get("Principled BSDF")
-    bsdf.inputs["Roughness"].default_value = 0.58
+    bsdf.inputs["Roughness"].default_value = 0.56
     bsdf.inputs["Metallic"].default_value = 0.0
     t_alb = nt.nodes.new("ShaderNodeTexImage")
     t_alb.image = _load_image_cached(skin_path, 'sRGB')
     nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
+    return mat
+
+
+def make_hair_material(name: str, color: tuple = (0.18, 0.13, 0.10), roughness: float = 0.42):
+    """Smooth silky-matte stylized hair material without noisy fabric bump."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Base Color"].default_value = (color[0], color[1], color[2], 1.0)
+    bsdf.inputs["Roughness"].default_value = roughness
+    bsdf.inputs["Metallic"].default_value = 0.0
+    if "Specular IOR Level" in bsdf.inputs:
+        bsdf.inputs["Specular IOR Level"].default_value = 0.55
     return mat
 
 
@@ -555,14 +571,142 @@ def create_cushion_mesh(name: str, size: tuple, loc: tuple = (0, 0, 0), crown: f
     return obj
 
 
-def create_rounded_head(name: str, head_center: tuple, radius: float = 0.165, height: float = 0.34, mat=None):
+def create_loft_profiles(
+    name: str,
+    sections: list[tuple[float, float, float, float, float, float]],
+    segs: int = 24,
+    cap_bottom: bool = True,
+    cap_top: bool = True,
+    mat=None,
+    uv_scale: float = 1.5,
+):
+    """
+    Lofts smooth superellipse cross-sections [(cx, cy, z, rx, ry, power), ...].
+    power=2.0 gives a smooth ellipse; power=2.8..3.4 gives a tailored rounded-rect silhouette.
+    """
+    bm = bmesh.new()
+    rings = []
+    for cx, cy, z, rx, ry, pwr in sections:
+        row = []
+        exp = 2.0 / max(1.0, pwr)
+        for i in range(segs):
+            a = 2.0 * math.pi * i / segs
+            ca, sa = math.cos(a), math.sin(a)
+            x = cx + math.copysign(abs(ca) ** exp, ca) * rx
+            y = cy + math.copysign(abs(sa) ** exp, sa) * ry
+            row.append(bm.verts.new((x, y, z)))
+        rings.append(row)
+
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        for i in range(segs):
+            ni = (i + 1) % segs
+            bm.faces.new((r0[i], r0[ni], r1[ni], r1[i]))
+
+    if cap_bottom and len(rings) > 0:
+        cx, cy, z, _, _, _ = sections[0]
+        c_bot = bm.verts.new((cx, cy, z - 0.002))
+        r0 = rings[0]
+        for i in range(segs):
+            ni = (i + 1) % segs
+            bm.faces.new((c_bot, r0[ni], r0[i]))
+
+    if cap_top and len(rings) > 0:
+        cx, cy, z, _, _, _ = sections[-1]
+        c_top = bm.verts.new((cx, cy, z + 0.002))
+        rt = rings[-1]
+        for i in range(segs):
+            ni = (i + 1) % segs
+            bm.faces.new((c_top, rt[i], rt[ni]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=uv_scale)
+    if mat:
+        assign_material(obj, mat)
+    return obj
+
+
+def create_hair_strand(
+    name: str,
+    pts_w_h: list[tuple[float, float, float, float, float]],
+    segs: int = 10,
+    mat=None,
+):
+    """
+    Sweeps a tapered almond-shaped stylized hair lock along 3D points [(x, y, z, width, thickness), ...].
+    Gives crisp pointed ribbon tips and clean stylized silhouette.
+    """
+    bm = bmesh.new()
+    pts = [Vector((p[0], p[1], p[2])) for p in pts_w_h]
+    ws = [p[3] for p in pts_w_h]
+    hs = [p[4] for p in pts_w_h]
+    n_pts = len(pts)
+
+    prev_t = (pts[1] - pts[0]).normalized()
+    up_ref = Vector((0, 0, 1)) if abs(prev_t.z) < 0.88 else Vector((0, 1, 0))
+    n_vec = prev_t.cross(up_ref).normalized()
+    b_vec = prev_t.cross(n_vec).normalized()
+
+    rings = []
+    for i in range(n_pts):
+        if i == 0:
+            t = (pts[1] - pts[0]).normalized()
+        elif i == n_pts - 1:
+            t = (pts[-1] - pts[-2]).normalized()
+        else:
+            t = (pts[i + 1] - pts[i - 1]).normalized()
+            if t.length < 1e-6:
+                t = prev_t
+        q = prev_t.rotation_difference(t)
+        n_vec = (q @ n_vec).normalized()
+        b_vec = t.cross(n_vec).normalized()
+        prev_t = t
+
+        w, h = max(0.0005, ws[i]), max(0.0005, hs[i])
+        row = []
+        for s in range(segs):
+            a = 2.0 * math.pi * s / segs
+            # Almond cross-section: sharp side edges, plump center ridge
+            ca, sa = math.cos(a), math.sin(a)
+            off = n_vec * (ca * w) + b_vec * (sa * abs(sa) ** 0.35 * h)
+            row.append(bm.verts.new(pts[i] + off))
+        rings.append(row)
+
+    for i in range(n_pts - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(segs):
+            ns = (s + 1) % segs
+            bm.faces.new((r0[s], r0[ns], r1[ns], r1[s]))
+
+    bm.faces.new(list(reversed(rings[0])))
+    bm.faces.new(rings[-1])
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=2.0)
+    if mat:
+        assign_material(obj, mat)
+    return obj
+
+
+def create_rounded_head(name: str, head_center: tuple, radius: float = 0.155, height: float = 0.295, mat=None):
     """Creates a smooth, beveled Roblox-inspired rounded cylindrical pill head with clean front curvature."""
     bm = bmesh.new()
     bmesh.ops.create_cone(
         bm,
         cap_ends=True,
         cap_tris=False,
-        segments=36,
+        segments=40,
         radius1=radius,
         radius2=radius,
         depth=height,
@@ -573,12 +717,10 @@ def create_rounded_head(name: str, head_center: tuple, radius: float = 0.165, he
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = head_center
-    # Heavy rounded top & bottom bevels for the iconic smooth Roblox head silhouette
-    add_bevel(obj, width=radius * 0.42, segments=6, angle_limit_deg=30.0)
+    add_bevel(obj, width=radius * 0.44, segments=7, angle_limit_deg=30.0)
     apply_modifiers(obj)
     obj.scale = (1.03, 0.96, 1.0)
     bpy.context.view_layer.update()
-    # Bake scale into vertices so raycasting/skinning works cleanly
     bm2 = bmesh.new()
     bm2.from_mesh(obj.data)
     bmesh.ops.scale(bm2, vec=obj.scale, verts=bm2.verts)

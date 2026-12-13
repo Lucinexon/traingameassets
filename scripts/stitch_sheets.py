@@ -57,12 +57,13 @@ def main():
         ("train", "contact_sheet_train.png", 2),
         ("characters", "contact_sheet_characters.png", 4),
         ("expressions", "contact_sheet_expressions.png", 4),
+        ("animations", "contact_sheet_animations.png", 4),
         ("starter", "contact_sheet_starter.png", 4),
         ("decor", "contact_sheet_decor.png", 5),
         ("world", "contact_sheet_world.png", 5),
     ]
     for grp, out_name, cols in groups:
-        if only is None or only == grp or (only == "characters" and grp in ("characters", "expressions")):
+        if only is None or only == grp or (only == "characters" and grp in ("characters", "expressions", "animations")):
             stitch_group(grp, out_name, cols=cols)
 
 

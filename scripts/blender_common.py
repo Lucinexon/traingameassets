@@ -43,7 +43,9 @@ def _process_tex_via_blender(src_path: str, out_path: str, target_size: int | No
     if target_size and (img.size[0] != target_size or img.size[1] != target_size):
         img.scale(target_size, target_size)
     if tint is not None:
-        arr = np.array(img.pixels[:], dtype=np.float32).reshape((-1, 4))
+        arr = np.empty(len(img.pixels), dtype=np.float32)
+        img.pixels.foreach_get(arr)
+        arr = arr.reshape((-1, 4))
         arr[:, 0] = np.clip(arr[:, 0] * tint[0], 0.0, 1.0)
         arr[:, 1] = np.clip(arr[:, 1] * tint[1], 0.0, 1.0)
         arr[:, 2] = np.clip(arr[:, 2] * tint[2], 0.0, 1.0)
@@ -169,6 +171,55 @@ def make_glass_material(name: str = "MAT_GLASS", tint=(0.74, 0.87, 0.94, 1.0), r
     bsdf.inputs["Metallic"].default_value = 0.05
     bsdf.inputs["IOR"].default_value = 1.48
     bsdf.inputs["Alpha"].default_value = alpha
+    return mat
+
+
+def make_face_atlas_material(
+    name: str,
+    atlas_path: str,
+    emission_path: str | None = None,
+    emission_strength: float = 3.2,
+):
+    """Creates a clean transparent 2D decal-atlas material (alphaMode=BLEND) for Roblox-style face meshes."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    mat.blend_method = 'BLEND'
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.42
+    bsdf.inputs["Metallic"].default_value = 0.0
+
+    t_alb = nt.nodes.new("ShaderNodeTexImage")
+    t_alb.image = _load_image_cached(atlas_path, 'sRGB')
+    t_alb.extension = 'CLIP'
+    nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
+    nt.links.new(t_alb.outputs["Alpha"], bsdf.inputs["Alpha"])
+
+    if emission_path and os.path.exists(emission_path):
+        t_em = nt.nodes.new("ShaderNodeTexImage")
+        t_em.image = _load_image_cached(emission_path, 'sRGB')
+        t_em.extension = 'CLIP'
+        nt.links.new(t_em.outputs["Color"], bsdf.inputs["Emission Color"])
+        bsdf.inputs["Emission Strength"].default_value = emission_strength
+
+    return mat
+
+
+def make_skin_material(name: str, skin_path: str):
+    """Clean smooth matte-satin skin material from solid skin PNG."""
+    if name in bpy.data.materials:
+        return bpy.data.materials[name]
+    mat = bpy.data.materials.new(name=name)
+    mat.use_nodes = True
+    nt = mat.node_tree
+    bsdf = nt.nodes.get("Principled BSDF")
+    bsdf.inputs["Roughness"].default_value = 0.58
+    bsdf.inputs["Metallic"].default_value = 0.0
+    t_alb = nt.nodes.new("ShaderNodeTexImage")
+    t_alb.image = _load_image_cached(skin_path, 'sRGB')
+    nt.links.new(t_alb.outputs["Color"], bsdf.inputs["Base Color"])
     return mat
 
 
@@ -381,6 +432,260 @@ def create_torus_ring(name: str, major_r: float, minor_r: float, loc: tuple = (0
     return obj
 
 
+def create_lathe_profile(name: str, profile_rz: list[tuple[float, float]], loc: tuple = (0, 0, 0), rot: tuple = (0, 0, 0), segs: int = 24, mat=None, uv_scale: float = 1.5):
+    """Revolves a 2D (radius, z) profile cleanly around Z. Endpoints with r<=1e-4 merge to a pole."""
+    bm = bmesh.new()
+    rings = []
+    for r, z in profile_rz:
+        if r <= 1e-4:
+            v = bm.verts.new((0.0, 0.0, z))
+            rings.append([v])
+        else:
+            row = []
+            for i in range(segs):
+                a = 2.0 * math.pi * i / segs
+                row.append(bm.verts.new((math.cos(a) * r, math.sin(a) * r, z)))
+            rings.append(row)
+
+    for k in range(len(rings) - 1):
+        r0, r1 = rings[k], rings[k + 1]
+        if len(r0) == 1 and len(r1) == segs:
+            c = r0[0]
+            for i in range(segs):
+                bm.faces.new((c, r1[i], r1[(i + 1) % segs]))
+        elif len(r0) == segs and len(r1) == 1:
+            c = r1[0]
+            for i in range(segs):
+                bm.faces.new((r0[i], c, r0[(i + 1) % segs]))
+        elif len(r0) == segs and len(r1) == segs:
+            for i in range(segs):
+                ni = (i + 1) % segs
+                bm.faces.new((r0[i], r1[i], r1[ni], r0[ni]))
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = loc
+    obj.rotation_euler = rot
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=uv_scale)
+    if mat:
+        assign_material(obj, mat)
+    return obj
+
+
+def create_tube_path(name: str, pts_r: list[tuple[float, float, float, float]], segs: int = 12, cap_ends: bool = True, mat=None, uv_scale: float = 2.0):
+    """Sweeps a smooth circular cross-section along 3D polyline [(x, y, z, r), ...]."""
+    bm = bmesh.new()
+    pts = [Vector((p[0], p[1], p[2])) for p in pts_r]
+    rads = [p[3] for p in pts_r]
+    n_pts = len(pts)
+
+    prev_t = (pts[1] - pts[0]).normalized()
+    up = Vector((0, 0, 1)) if abs(prev_t.z) < 0.9 else Vector((1, 0, 0))
+    n_vec = prev_t.cross(up).normalized()
+    b_vec = prev_t.cross(n_vec).normalized()
+
+    rings = []
+    for i in range(n_pts):
+        if i == 0:
+            t = (pts[1] - pts[0]).normalized()
+        elif i == n_pts - 1:
+            t = (pts[-1] - pts[-2]).normalized()
+        else:
+            t = (pts[i + 1] - pts[i - 1]).normalized()
+            if t.length < 1e-6:
+                t = prev_t
+        q = prev_t.rotation_difference(t)
+        n_vec = (q @ n_vec).normalized()
+        b_vec = t.cross(n_vec).normalized()
+        prev_t = t
+
+        r = rads[i]
+        row = []
+        for s in range(segs):
+            a = 2.0 * math.pi * s / segs
+            offset = (n_vec * math.cos(a) + b_vec * math.sin(a)) * r
+            row.append(bm.verts.new(pts[i] + offset))
+        rings.append(row)
+
+    for i in range(n_pts - 1):
+        r0, r1 = rings[i], rings[i + 1]
+        for s in range(segs):
+            ns = (s + 1) % segs
+            bm.faces.new((r0[s], r0[ns], r1[ns], r1[s]))
+
+    if cap_ends:
+        bm.faces.new(list(reversed(rings[0])))
+        bm.faces.new(rings[-1])
+
+    bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=uv_scale)
+    if mat:
+        assign_material(obj, mat)
+    return obj
+
+
+def create_cushion_mesh(name: str, size: tuple, loc: tuple = (0, 0, 0), crown: float = 0.018, mat=None, uv_scale: float = 1.2):
+    """Creates a plump rounded cushion/pillow/duvet with soft crowned center and smooth beveled corners."""
+    obj = create_box(name, size, loc=loc, bevel=min(size) * 0.28, mat=mat, uv_scale=uv_scale)
+    if crown != 0.0:
+        bm = bmesh.new()
+        bm.from_mesh(obj.data)
+        hx = max(0.01, size[0] * 0.5)
+        hy = max(0.01, size[1] * 0.5)
+        for v in bm.verts:
+            if v.co.z > 0:
+                nx = max(0.0, 1.0 - (v.co.x / hx) ** 2)
+                ny = max(0.0, 1.0 - (v.co.y / hy) ** 2)
+                v.co.z += crown * (nx * ny)
+        bm.to_mesh(obj.data)
+        bm.free()
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=uv_scale)
+    return obj
+
+
+def create_rounded_head(name: str, head_center: tuple, radius: float = 0.165, height: float = 0.34, mat=None):
+    """Creates a smooth, beveled Roblox-inspired rounded cylindrical pill head with clean front curvature."""
+    bm = bmesh.new()
+    bmesh.ops.create_cone(
+        bm,
+        cap_ends=True,
+        cap_tris=False,
+        segments=36,
+        radius1=radius,
+        radius2=radius,
+        depth=height,
+    )
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = head_center
+    # Heavy rounded top & bottom bevels for the iconic smooth Roblox head silhouette
+    add_bevel(obj, width=radius * 0.42, segments=6, angle_limit_deg=30.0)
+    apply_modifiers(obj)
+    obj.scale = (1.03, 0.96, 1.0)
+    bpy.context.view_layer.update()
+    # Bake scale into vertices so raycasting/skinning works cleanly
+    bm2 = bmesh.new()
+    bm2.from_mesh(obj.data)
+    bmesh.ops.scale(bm2, vec=obj.scale, verts=bm2.verts)
+    bm2.to_mesh(obj.data)
+    bm2.free()
+    obj.scale = (1.0, 1.0, 1.0)
+    set_smooth(obj, True)
+    uv_box_project(obj, scale=2.0)
+    if mat:
+        assign_material(obj, mat)
+    return obj
+
+
+def create_face_overlay_mesh(
+    name: str,
+    head_obj,
+    head_center: Vector,
+    atlas_cols: int,
+    atlas_rows: int,
+    col: int,
+    row: int,
+    cell_frac: float,
+    mat,
+    z_offset: float = -0.010,
+    half_angle_deg: float = 42.0,
+    half_height: float = 0.098,
+    offset_normal: float = 0.0022,
+):
+    """
+    Creates a curved decal mesh molded 2.2mm proud of the front of `head_obj`,
+    UV-mapped to a specific cell (col, row) of a pure-2D Roblox expression atlas.
+    Its object origin is set to `head_center` so scaling inactive expressions to 0.0001 shrinks cleanly inside the head.
+    """
+    nx, nz = 16, 12
+    bm = bmesh.new()
+    uv_layer = bm.loops.layers.uv.verify()
+
+    deps = bpy.context.evaluated_depsgraph_get()
+    head_eval = head_obj.evaluated_get(deps)
+    inv_mw = head_obj.matrix_world.inverted()
+
+    u_center = (col + 0.5) / float(atlas_cols)
+    v_center = 1.0 - (row + 0.5) / float(atlas_rows)
+    half_uv = cell_frac * 0.5
+
+    verts_grid = []
+    for iz in range(nz + 1):
+        vz = -1.0 + 2.0 * (iz / float(nz))
+        row_verts = []
+        for ix in range(nx + 1):
+            ux = -1.0 + 2.0 * (ix / float(nx))
+            ang = math.radians(ux * half_angle_deg)
+            world_probe = Vector((
+                head_center.x + math.sin(ang) * 0.28,
+                head_center.y + math.cos(ang) * 0.28,
+                head_center.z + z_offset + vz * half_height,
+            ))
+            world_target = Vector((
+                head_center.x,
+                head_center.y,
+                head_center.z + z_offset + vz * half_height,
+            ))
+            ray_orig = inv_mw @ world_probe
+            ray_dir = ((inv_mw @ world_target) - ray_orig).normalized()
+            hit, loc_local, norm_local, _ = head_eval.ray_cast(ray_orig, ray_dir)
+            if hit:
+                world_hit = head_obj.matrix_world @ loc_local
+                world_norm = (head_obj.matrix_world.to_3x3() @ norm_local).normalized()
+                world_pt = world_hit + world_norm * offset_normal
+            else:
+                ok, loc_local, norm_local, _ = head_eval.closest_point_on_mesh(ray_orig)
+                world_hit = head_obj.matrix_world @ loc_local
+                world_norm = (head_obj.matrix_world.to_3x3() @ norm_local).normalized()
+                world_pt = world_hit + world_norm * offset_normal
+
+            # Local coordinate relative to object origin (head_center)
+            v = bm.verts.new(world_pt - head_center)
+            row_verts.append((v, ux, vz))
+        verts_grid.append(row_verts)
+
+    for iz in range(nz):
+        for ix in range(nx):
+            v00, ux00, vz00 = verts_grid[iz][ix]
+            v10, ux10, vz10 = verts_grid[iz][ix + 1]
+            v11, ux11, vz11 = verts_grid[iz + 1][ix + 1]
+            v01, ux01, vz01 = verts_grid[iz + 1][ix]
+            face = bm.faces.new((v00, v10, v11, v01))
+            uvs = [
+                (u_center + ux00 * half_uv, v_center + vz00 * half_uv),
+                (u_center + ux10 * half_uv, v_center + vz10 * half_uv),
+                (u_center + ux11 * half_uv, v_center + vz11 * half_uv),
+                (u_center + ux01 * half_uv, v_center + vz01 * half_uv),
+            ]
+            for loop, uv in zip(face.loops, uvs):
+                loop[uv_layer].uv = uv
+
+    mesh = bpy.data.meshes.new(name)
+    bm.to_mesh(mesh)
+    bm.free()
+    obj = bpy.data.objects.new(name, mesh)
+    bpy.context.scene.collection.objects.link(obj)
+    obj.location = head_center
+    set_smooth(obj, True)
+    assign_material(obj, mat)
+    return obj
+
+
 def compute_world_bounds(objs) -> tuple[Vector, Vector]:
     """Returns (min_vec, max_vec) in Blender world space across all mesh objects."""
     depsgraph = bpy.context.evaluated_depsgraph_get()
@@ -420,15 +725,12 @@ def shift_objects_pivot(objs, mount_type: str = "floor"):
     if mount_type in ("floor", "tabletop"):
         offset = Vector((-cx, -cy, -mn.z))
     elif mount_type == "wall":
-        # Back face sits at Blender Y=0 (glTF Z=0), centered in X and Z
         offset = Vector((-cx, -mn.y, -cz))
     elif mount_type == "ceiling":
-        # Top center sits at Blender Z=0 (glTF Y=0)
         offset = Vector((-cx, -cy, -mx.z))
     else:
         offset = Vector((0, 0, 0))
 
-    # Only shift top-level objects (those without a parent in objs)
     obj_set = set(objs)
     for o in objs:
         if o.parent not in obj_set:
@@ -439,16 +741,13 @@ def shift_objects_pivot(objs, mount_type: str = "floor"):
     return mn2, mx2
 
 
-def export_glb(objs, out_path: str, mount_type: str = "floor", apply_pivot: bool = True, surface_z: float | None = None):
+def export_glb(objs, out_path: str, mount_type: str = "floor", apply_pivot: bool = True, surface_z: float | None = None, face_expressions: list[str] | None = None):
     os.makedirs(os.path.dirname(out_path), exist_ok=True)
     if apply_pivot:
         mn, mx = shift_objects_pivot(objs, mount_type=mount_type)
-        # If surface_z was measured before pivot shift, adjust relative to min_z?
-        # Better: callers specify surface_z AFTER pivot shift or pass surface_obj!
     else:
         mn, mx = compute_world_bounds([o for o in objs if o.type == 'MESH'])
 
-    # Select objects to export
     bpy.ops.object.select_all(action='DESELECT')
     for o in objs:
         o.select_set(True)
@@ -466,13 +765,12 @@ def export_glb(objs, out_path: str, mount_type: str = "floor", apply_pivot: bool
         export_normals=True,
         export_tangents=False,
         export_texcoords=True,
+        export_extras=True,
     )
 
-    # Convert Blender bounds (X, Y, Z) -> glTF bounds [w, h, d] = [sizeX, sizeZ, sizeY]
     size = mx - mn
     bounds_gltf = [round(size.x, 4), round(size.z, 4), round(size.y, 4)]
 
-    # Collect unique customizable material names present
     mat_names = []
     for o in objs:
         if o.type == 'MESH':
@@ -480,7 +778,6 @@ def export_glb(objs, out_path: str, mount_type: str = "floor", apply_pivot: bool
                 if m and m.name not in mat_names:
                     mat_names.append(m.name)
 
-    # Collect animation names
     anim_names = []
     for o in objs:
         if o.animation_data:
@@ -499,6 +796,8 @@ def export_glb(objs, out_path: str, mount_type: str = "floor", apply_pivot: bool
     }
     if surface_z is not None:
         meta["surfaceY"] = round(surface_z, 4)
+    if face_expressions is not None:
+        meta["faceExpressions"] = face_expressions
 
     print(f"Exported {out_path} | bounds={bounds_gltf} | mats={mat_names} | anims={anim_names}")
     return meta

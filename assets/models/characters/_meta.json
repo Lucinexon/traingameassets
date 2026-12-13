@@ -1,0 +1,338 @@
+{
+  "char_player": {
+    "bounds": [
+      0.7764,
+      1.753,
+      0.708
+    ],
+    "min_gltf": [
+      -0.368,
+      0.0,
+      -0.4401
+    ],
+    "max_gltf": [
+      0.4084,
+      1.753,
+      0.2678
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_ACCENT",
+      "MAT_HAIR",
+      "MAT_PRIMARY",
+      "MAT_GEAR",
+      "MAT_BOOTS",
+      "MAT_PANTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "Idle",
+      "Walk",
+      "AimRifle",
+      "HoldFlashlight",
+      "Interact"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Happy",
+      "Nervous",
+      "Sleep",
+      "Eat",
+      "Determined"
+    ]
+  },
+  "weapon_carbine": {
+    "bounds": [
+      0.062,
+      0.2929,
+      0.907
+    ],
+    "min_gltf": [
+      -0.031,
+      -0.0,
+      -0.4535
+    ],
+    "max_gltf": [
+      0.031,
+      0.2929,
+      0.4535
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_GLASS",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "tool_flashlight": {
+    "bounds": [
+      0.0831,
+      0.084,
+      0.283
+    ],
+    "min_gltf": [
+      -0.0416,
+      -0.0,
+      -0.1415
+    ],
+    "max_gltf": [
+      0.0416,
+      0.084,
+      0.1415
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "char_survivor_01": {
+    "bounds": [
+      0.9204,
+      1.7093,
+      0.6729
+    ],
+    "min_gltf": [
+      -0.4602,
+      0.0,
+      -0.4057
+    ],
+    "max_gltf": [
+      0.4602,
+      1.7093,
+      0.2672
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_HAIR",
+      "MAT_PANTS",
+      "MAT_BOOTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "Idle",
+      "Walk",
+      "Sit",
+      "Eat",
+      "Sleep",
+      "WarmHands",
+      "CookStir",
+      "LookNervous"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Happy",
+      "Nervous",
+      "Sleep",
+      "Eat",
+      "Determined"
+    ]
+  },
+  "char_survivor_02": {
+    "bounds": [
+      0.9204,
+      1.732,
+      0.6418
+    ],
+    "min_gltf": [
+      -0.4602,
+      0.0,
+      -0.4057
+    ],
+    "max_gltf": [
+      0.4602,
+      1.732,
+      0.2362
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_BOOTS",
+      "MAT_PANTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "Idle",
+      "Walk",
+      "Sit",
+      "Eat",
+      "Sleep",
+      "WarmHands",
+      "CookStir",
+      "LookNervous"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Happy",
+      "Nervous",
+      "Sleep",
+      "Eat",
+      "Determined"
+    ]
+  },
+  "char_survivor_03": {
+    "bounds": [
+      0.9204,
+      1.7561,
+      0.6418
+    ],
+    "min_gltf": [
+      -0.4602,
+      0.0,
+      -0.4057
+    ],
+    "max_gltf": [
+      0.4602,
+      1.7561,
+      0.2362
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_ACCENT",
+      "MAT_HAIR",
+      "MAT_PRIMARY",
+      "MAT_BOOTS",
+      "MAT_PANTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "Idle",
+      "Walk",
+      "Sit",
+      "Eat",
+      "Sleep",
+      "WarmHands",
+      "CookStir",
+      "LookNervous"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Happy",
+      "Nervous",
+      "Sleep",
+      "Eat",
+      "Determined"
+    ]
+  },
+  "char_zombie_01": {
+    "bounds": [
+      0.7835,
+      1.8171,
+      0.7425
+    ],
+    "min_gltf": [
+      -0.3391,
+      0.0,
+      -0.4517
+    ],
+    "max_gltf": [
+      0.4444,
+      1.8171,
+      0.2908
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_HAIR",
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_PANTS",
+      "MAT_BOOTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "IdleLook",
+      "Shamble",
+      "Investigate",
+      "SprintLunge",
+      "PoundDoor"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Alert",
+      "Lunge",
+      "PoundDoor"
+    ]
+  },
+  "char_zombie_02": {
+    "bounds": [
+      0.7835,
+      1.8171,
+      0.7798
+    ],
+    "min_gltf": [
+      -0.3391,
+      0.0,
+      -0.4517
+    ],
+    "max_gltf": [
+      0.4444,
+      1.8171,
+      0.3282
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_PANTS",
+      "MAT_BOOTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "IdleLook",
+      "Shamble",
+      "Investigate",
+      "SprintLunge",
+      "PoundDoor"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Alert",
+      "Lunge",
+      "PoundDoor"
+    ]
+  },
+  "char_zombie_03": {
+    "bounds": [
+      0.7835,
+      1.8171,
+      0.7425
+    ],
+    "min_gltf": [
+      -0.3391,
+      0.0,
+      -0.4517
+    ],
+    "max_gltf": [
+      0.4444,
+      1.8171,
+      0.2908
+    ],
+    "materials": [
+      "MAT_SKIN",
+      "MAT_HAIR",
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_PANTS",
+      "MAT_BOOTS",
+      "MAT_FACE_ATLAS"
+    ],
+    "animations": [
+      "IdleLook",
+      "Shamble",
+      "Investigate",
+      "SprintLunge",
+      "PoundDoor"
+    ],
+    "faceExpressions": [
+      "Neutral",
+      "Alert",
+      "Lunge",
+      "PoundDoor"
+    ]
+  }
+}

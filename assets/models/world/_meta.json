@@ -1,0 +1,396 @@
+{
+  "track_segment_straight": {
+    "bounds": [
+      3.1,
+      0.3625,
+      4.0
+    ],
+    "min_gltf": [
+      -1.55,
+      0.0,
+      -2.0
+    ],
+    "max_gltf": [
+      1.55,
+      0.3625,
+      2.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_WOOD",
+      "MAT_ACCENT"
+    ],
+    "animations": [],
+    "surfaceY": 0.3625
+  },
+  "pine_tree_snowy_01": {
+    "bounds": [
+      2.7838,
+      6.1031,
+      3.1322
+    ],
+    "min_gltf": [
+      -1.3919,
+      0.0,
+      -1.5661
+    ],
+    "max_gltf": [
+      1.3919,
+      6.1031,
+      1.5661
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "pine_tree_snowy_02": {
+    "bounds": [
+      2.2149,
+      4.9789,
+      2.1299
+    ],
+    "min_gltf": [
+      -1.1074,
+      0.0,
+      -1.0649
+    ],
+    "max_gltf": [
+      1.1074,
+      4.9789,
+      1.0649
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "pine_tree_snowy_03": {
+    "bounds": [
+      3.988,
+      7.2053,
+      3.4458
+    ],
+    "min_gltf": [
+      -1.994,
+      0.0,
+      -1.7229
+    ],
+    "max_gltf": [
+      1.994,
+      7.2053,
+      1.7229
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "telegraph_pole": {
+    "bounds": [
+      1.6,
+      6.2,
+      0.295
+    ],
+    "min_gltf": [
+      -0.8,
+      0.0,
+      -0.1475
+    ],
+    "max_gltf": [
+      0.8,
+      6.2,
+      0.1475
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW",
+      "MAT_GLASS"
+    ],
+    "animations": []
+  },
+  "snow_drift_mound": {
+    "bounds": [
+      3.3455,
+      0.4567,
+      1.7719
+    ],
+    "min_gltf": [
+      -1.6727,
+      0.0,
+      -0.886
+    ],
+    "max_gltf": [
+      1.6727,
+      0.4567,
+      0.886
+    ],
+    "materials": [
+      "MAT_PRIMARY"
+    ],
+    "animations": []
+  },
+  "station_platform_concrete": {
+    "bounds": [
+      3.36,
+      1.0251,
+      6.0
+    ],
+    "min_gltf": [
+      -1.68,
+      0.0,
+      -3.0
+    ],
+    "max_gltf": [
+      1.68,
+      1.0251,
+      3.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": [],
+    "surfaceY": 0.96
+  },
+  "station_canopy_roof": {
+    "bounds": [
+      3.14,
+      3.3574,
+      6.22
+    ],
+    "min_gltf": [
+      -1.57,
+      0.0,
+      -3.11
+    ],
+    "max_gltf": [
+      1.57,
+      3.3574,
+      3.11
+    ],
+    "materials": [
+      "MAT_ACCENT",
+      "MAT_PRIMARY",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "ticket_booth_ruined": {
+    "bounds": [
+      2.58,
+      2.7371,
+      2.2717
+    ],
+    "min_gltf": [
+      -1.29,
+      0.0,
+      -1.1359
+    ],
+    "max_gltf": [
+      1.29,
+      2.7371,
+      1.1359
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_GLASS",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "freight_container_rusted": {
+    "bounds": [
+      2.45,
+      2.635,
+      6.0952
+    ],
+    "min_gltf": [
+      -1.225,
+      0.0,
+      -3.0476
+    ],
+    "max_gltf": [
+      1.225,
+      2.635,
+      3.0476
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "fuel_depot_tank": {
+    "bounds": [
+      1.9703,
+      2.53,
+      4.164
+    ],
+    "min_gltf": [
+      -0.9851,
+      0.0,
+      -2.082
+    ],
+    "max_gltf": [
+      0.9851,
+      2.53,
+      2.082
+    ],
+    "materials": [
+      "MAT_ACCENT",
+      "MAT_PRIMARY",
+      "MAT_DARK",
+      "MAT_SNOW",
+      "MAT_BRASS"
+    ],
+    "animations": []
+  },
+  "logging_cabin_shack": {
+    "bounds": [
+      4.5845,
+      4.16,
+      4.9
+    ],
+    "min_gltf": [
+      -2.2923,
+      0.0,
+      -2.45
+    ],
+    "max_gltf": [
+      2.2923,
+      4.16,
+      2.45
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_EMISSIVE",
+      "MAT_SNOW"
+    ],
+    "animations": []
+  },
+  "station_lamp_post": {
+    "bounds": [
+      0.48,
+      4.211,
+      1.04
+    ],
+    "min_gltf": [
+      -0.24,
+      0.0,
+      -0.52
+    ],
+    "max_gltf": [
+      0.24,
+      4.211,
+      0.52
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_GLASS",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "wooden_pallet": {
+    "bounds": [
+      1.2,
+      0.14,
+      1.0
+    ],
+    "min_gltf": [
+      -0.6,
+      0.0,
+      -0.5
+    ],
+    "max_gltf": [
+      0.6,
+      0.14,
+      0.5
+    ],
+    "materials": [
+      "MAT_PRIMARY"
+    ],
+    "animations": [],
+    "surfaceY": 0.14
+  },
+  "loot_fuel_jerrycan": {
+    "bounds": [
+      0.192,
+      0.4653,
+      0.34
+    ],
+    "min_gltf": [
+      -0.096,
+      0.0,
+      -0.17
+    ],
+    "max_gltf": [
+      0.096,
+      0.4653,
+      0.17
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT"
+    ],
+    "animations": []
+  },
+  "loot_supply_crate": {
+    "bounds": [
+      0.68,
+      0.48,
+      0.54
+    ],
+    "min_gltf": [
+      -0.34,
+      0.0,
+      -0.27
+    ],
+    "max_gltf": [
+      0.34,
+      0.48,
+      0.27
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT"
+    ],
+    "animations": [],
+    "surfaceY": 0.48
+  },
+  "loot_furniture_crate": {
+    "bounds": [
+      1.12,
+      0.79,
+      0.8675
+    ],
+    "min_gltf": [
+      -0.56,
+      0.0,
+      -0.4338
+    ],
+    "max_gltf": [
+      0.56,
+      0.79,
+      0.4338
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT"
+    ],
+    "animations": [],
+    "surfaceY": 0.78
+  }
+}

@@ -1,0 +1,461 @@
+{
+  "armchair_plush": {
+    "bounds": [
+      0.8204,
+      0.85,
+      0.75
+    ],
+    "min_gltf": [
+      -0.4102,
+      0.0,
+      -0.375
+    ],
+    "max_gltf": [
+      0.4102,
+      0.85,
+      0.375
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_TRIM"
+    ],
+    "animations": []
+  },
+  "sofa_cozy": {
+    "bounds": [
+      1.6175,
+      0.85,
+      0.79
+    ],
+    "min_gltf": [
+      -0.8087,
+      0.0,
+      -0.395
+    ],
+    "max_gltf": [
+      0.8087,
+      0.85,
+      0.395
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_TRIM",
+      "MAT_BLANKET"
+    ],
+    "animations": []
+  },
+  "bunk_bed_double": {
+    "bounds": [
+      1.0029,
+      1.7707,
+      2.004
+    ],
+    "min_gltf": [
+      -0.5015,
+      0.0,
+      -1.002
+    ],
+    "max_gltf": [
+      0.5015,
+      1.7707,
+      1.002
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_SHEET",
+      "MAT_ACCENT"
+    ],
+    "animations": []
+  },
+  "bookshelf_tall": {
+    "bounds": [
+      1.0,
+      1.76,
+      0.37
+    ],
+    "min_gltf": [
+      -0.5,
+      0.0,
+      -0.185
+    ],
+    "max_gltf": [
+      0.5,
+      1.76,
+      0.185
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_PAGES",
+      "MAT_BOOK2",
+      "MAT_BOOK3"
+    ],
+    "animations": [],
+    "surfaceY": 1.753
+  },
+  "wood_stove_heater": {
+    "bounds": [
+      0.68,
+      2.285,
+      0.64
+    ],
+    "min_gltf": [
+      -0.34,
+      0.0,
+      -0.32
+    ],
+    "max_gltf": [
+      0.34,
+      2.285,
+      0.32
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_BRASS",
+      "MAT_EMISSIVE",
+      "MAT_GLASS"
+    ],
+    "animations": []
+  },
+  "hydroponic_grow_rack": {
+    "bounds": [
+      1.12,
+      1.58,
+      0.48
+    ],
+    "min_gltf": [
+      -0.56,
+      0.0,
+      -0.24
+    ],
+    "max_gltf": [
+      0.56,
+      1.58,
+      0.24
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_POT",
+      "MAT_EMISSIVE",
+      "MAT_ACCENT"
+    ],
+    "animations": []
+  },
+  "storage_trunk": {
+    "bounds": [
+      1.0566,
+      0.5125,
+      0.5735
+    ],
+    "min_gltf": [
+      -0.5283,
+      0.0,
+      -0.2867
+    ],
+    "max_gltf": [
+      0.5283,
+      0.5125,
+      0.2868
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT"
+    ],
+    "animations": [],
+    "surfaceY": 0.51
+  },
+  "rug_round_knit": {
+    "bounds": [
+      1.634,
+      0.034,
+      1.634
+    ],
+    "min_gltf": [
+      -0.817,
+      0.0,
+      -0.817
+    ],
+    "max_gltf": [
+      0.817,
+      0.034,
+      0.817
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_TRIM"
+    ],
+    "animations": []
+  },
+  "curtain_window": {
+    "bounds": [
+      1.76,
+      1.17,
+      0.0985
+    ],
+    "min_gltf": [
+      -0.88,
+      -0.585,
+      -0.0985
+    ],
+    "max_gltf": [
+      0.88,
+      0.585,
+      -0.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT"
+    ],
+    "animations": [
+      "Open",
+      "Closed"
+    ]
+  },
+  "string_fairy_lights": {
+    "bounds": [
+      1.8378,
+      0.2766,
+      0.0414
+    ],
+    "min_gltf": [
+      -0.9189,
+      -0.1383,
+      -0.0414
+    ],
+    "max_gltf": [
+      0.9189,
+      0.1383,
+      -0.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_EMISSIVE",
+      "MAT_GLASS"
+    ],
+    "animations": []
+  },
+  "wall_poster_frame": {
+    "bounds": [
+      0.56,
+      0.74,
+      0.042
+    ],
+    "min_gltf": [
+      -0.28,
+      -0.37,
+      -0.042
+    ],
+    "max_gltf": [
+      0.28,
+      0.37,
+      -0.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_MATBOARD",
+      "MAT_SKY",
+      "MAT_SUN",
+      "MAT_ACCENT",
+      "MAT_GLASS"
+    ],
+    "animations": []
+  },
+  "wall_spice_rack": {
+    "bounds": [
+      0.58,
+      0.224,
+      0.1416
+    ],
+    "min_gltf": [
+      -0.29,
+      -0.112,
+      -0.1416
+    ],
+    "max_gltf": [
+      0.29,
+      0.112,
+      -0.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_BRASS",
+      "MAT_GLASS",
+      "MAT_ACCENT",
+      "MAT_TURMERIC",
+      "MAT_HERB",
+      "MAT_PEPPER"
+    ],
+    "animations": []
+  },
+  "wall_sconce_lamp": {
+    "bounds": [
+      0.196,
+      0.263,
+      0.252
+    ],
+    "min_gltf": [
+      -0.098,
+      -0.1315,
+      -0.252
+    ],
+    "max_gltf": [
+      0.098,
+      0.1315,
+      -0.0
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_GLASS",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "radio_vintage": {
+    "bounds": [
+      0.34,
+      0.4878,
+      0.2
+    ],
+    "min_gltf": [
+      -0.17,
+      0.0,
+      -0.1
+    ],
+    "max_gltf": [
+      0.17,
+      0.4878,
+      0.1
+    ],
+    "materials": [
+      "MAT_STEEL",
+      "MAT_PRIMARY",
+      "MAT_CLOTH",
+      "MAT_ACCENT",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "table_lamp": {
+    "bounds": [
+      0.294,
+      0.3688,
+      0.294
+    ],
+    "min_gltf": [
+      -0.147,
+      0.0,
+      -0.147
+    ],
+    "max_gltf": [
+      0.147,
+      0.3688,
+      0.147
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_BRASS",
+      "MAT_ACCENT",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "potted_plant_small": {
+    "bounds": [
+      0.18,
+      0.2034,
+      0.18
+    ],
+    "min_gltf": [
+      -0.09,
+      0.0,
+      -0.09
+    ],
+    "max_gltf": [
+      0.09,
+      0.2034,
+      0.09
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_SOIL",
+      "MAT_ACCENT"
+    ],
+    "animations": []
+  },
+  "coffee_mug": {
+    "bounds": [
+      0.1393,
+      0.108,
+      0.0993
+    ],
+    "min_gltf": [
+      -0.0696,
+      0.0,
+      -0.0496
+    ],
+    "max_gltf": [
+      0.0696,
+      0.108,
+      0.0496
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_ACCENT",
+      "MAT_FOAM"
+    ],
+    "animations": []
+  },
+  "candle_jar": {
+    "bounds": [
+      0.102,
+      0.1196,
+      0.102
+    ],
+    "min_gltf": [
+      -0.051,
+      0.0,
+      -0.051
+    ],
+    "max_gltf": [
+      0.051,
+      0.1196,
+      0.051
+    ],
+    "materials": [
+      "MAT_GLASS",
+      "MAT_BRASS",
+      "MAT_PRIMARY",
+      "MAT_EMISSIVE"
+    ],
+    "animations": []
+  },
+  "stack_of_books": {
+    "bounds": [
+      0.249,
+      0.123,
+      0.2022
+    ],
+    "min_gltf": [
+      -0.1245,
+      0.0,
+      -0.1011
+    ],
+    "max_gltf": [
+      0.1245,
+      0.123,
+      0.1011
+    ],
+    "materials": [
+      "MAT_PRIMARY",
+      "MAT_PAGES",
+      "MAT_GOLD",
+      "MAT_ACCENT"
+    ],
+    "animations": [],
+    "surfaceY": 0.121
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "train_car_shell": {
+    "bounds": [
+      4.6904,
+      4.112,
+      19.37
+    ],
+    "min_gltf": [
+      -1.88,
+      -0.042,
+      -9.67
+    ],
+    "max_gltf": [
+      2.8104,
+      4.07,
+      9.7
+    ],
+    "materials": [
+      "MAT_TRIM",
+      "MAT_PRIMARY",
+      "MAT_FLOOR",
+      "MAT_WALL",
+      "MAT_GLASS",
+      "MAT_EMISSIVE",
+      "MAT_ACCENT",
+      "MAT_CEILING"
+    ],
+    "animations": [
+      "Open",
+      "Close"
+    ],
+    "surfaceY": 1.12
+  }
+}

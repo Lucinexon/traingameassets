@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """Stitches individual Cycles render tiles into labeled category contact sheets."""
 import os
+import sys
 import glob
 import math
 from PIL import Image, ImageDraw, ImageFont
@@ -51,11 +52,18 @@ def stitch_group(group: str, out_name: str, cols: int = 4):
 
 
 def main():
-    stitch_group("train", "contact_sheet_train.png", cols=2)
-    stitch_group("characters", "contact_sheet_characters.png", cols=4)
-    stitch_group("starter", "contact_sheet_starter.png", cols=4)
-    stitch_group("decor", "contact_sheet_decor.png", cols=5)
-    stitch_group("world", "contact_sheet_world.png", cols=5)
+    only = sys.argv[1] if len(sys.argv) > 1 else None
+    groups = [
+        ("train", "contact_sheet_train.png", 2),
+        ("characters", "contact_sheet_characters.png", 4),
+        ("expressions", "contact_sheet_expressions.png", 4),
+        ("starter", "contact_sheet_starter.png", 4),
+        ("decor", "contact_sheet_decor.png", 5),
+        ("world", "contact_sheet_world.png", 5),
+    ]
+    for grp, out_name, cols in groups:
+        if only is None or only == grp or (only == "characters" and grp in ("characters", "expressions")):
+            stitch_group(grp, out_name, cols=cols)
 
 
 if __name__ == "__main__":

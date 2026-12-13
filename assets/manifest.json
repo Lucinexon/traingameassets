@@ -1,5 +1,5 @@
 {
-  "version": "1.0.0",
+  "version": "1.1.0",
   "coordinateSystem": {
     "up": "+Y",
     "forward": "-Z",
@@ -13,9 +13,9 @@
       "category": "train",
       "mountType": "floor",
       "bounds": [
-        4.6662,
-        4.0,
-        19.35
+        3.97,
+        4.112,
+        19.37
       ],
       "customizableMaterials": [
         "MAT_TRIM",
@@ -39,18 +39,19 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7613,
-        2.0
+        0.736,
+        1.7582,
+        0.3987
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
         "MAT_ACCENT",
+        "MAT_HAIR",
         "MAT_PRIMARY",
         "MAT_GEAR",
         "MAT_BOOTS",
-        "MAT_PANTS"
+        "MAT_PANTS",
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "AimRifle",
@@ -58,6 +59,14 @@
         "Idle",
         "Interact",
         "Walk"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Happy",
+        "Nervous",
+        "Sleep",
+        "Eat",
+        "Determined"
       ]
     },
     {
@@ -66,13 +75,14 @@
       "category": "characters",
       "mountType": "tabletop",
       "bounds": [
-        0.052,
-        0.2625,
-        0.8725
+        0.062,
+        0.2912,
+        0.907
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_ACCENT",
+        "MAT_GLASS",
         "MAT_EMISSIVE"
       ],
       "animations": []
@@ -83,9 +93,9 @@
       "category": "characters",
       "mountType": "tabletop",
       "bounds": [
-        0.0748,
-        0.076,
-        0.245
+        0.0831,
+        0.084,
+        0.283
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -100,17 +110,18 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7754,
-        2.0
+        0.736,
+        1.7278,
+        0.4343
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
         "MAT_PRIMARY",
         "MAT_ACCENT",
+        "MAT_HAIR",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_BOOTS",
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "CookStir",
@@ -121,6 +132,14 @@
         "Sleep",
         "Walk",
         "WarmHands"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Happy",
+        "Nervous",
+        "Sleep",
+        "Eat",
+        "Determined"
       ]
     },
     {
@@ -129,17 +148,17 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7565,
-        2.0
+        0.736,
+        1.7472,
+        0.4138
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
-        "MAT_ACCENT",
         "MAT_PRIMARY",
+        "MAT_ACCENT",
+        "MAT_BOOTS",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "CookStir",
@@ -150,6 +169,14 @@
         "Sleep",
         "Walk",
         "WarmHands"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Happy",
+        "Nervous",
+        "Sleep",
+        "Eat",
+        "Determined"
       ]
     },
     {
@@ -158,17 +185,18 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7613,
-        2.0
+        0.736,
+        1.799,
+        0.4295
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
         "MAT_ACCENT",
+        "MAT_HAIR",
         "MAT_PRIMARY",
+        "MAT_BOOTS",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "CookStir",
@@ -179,6 +207,14 @@
         "Sleep",
         "Walk",
         "WarmHands"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Happy",
+        "Nervous",
+        "Sleep",
+        "Eat",
+        "Determined"
       ]
     },
     {
@@ -187,18 +223,18 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7096,
-        2.0
+        0.736,
+        1.698,
+        0.4446
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
-        "MAT_EMISSIVE",
-        "MAT_ACCENT",
+        "MAT_HAIR",
         "MAT_PRIMARY",
+        "MAT_ACCENT",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_BOOTS",
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "IdleLook",
@@ -206,6 +242,12 @@
         "PoundDoor",
         "Shamble",
         "SprintLunge"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Alert",
+        "Lunge",
+        "PoundDoor"
       ]
     },
     {
@@ -214,18 +256,17 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7354,
-        2.0
+        0.736,
+        1.6828,
+        0.4252
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
-        "MAT_EMISSIVE",
         "MAT_PRIMARY",
         "MAT_ACCENT",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_BOOTS",
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "IdleLook",
@@ -233,6 +274,12 @@
         "PoundDoor",
         "Shamble",
         "SprintLunge"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Alert",
+        "Lunge",
+        "PoundDoor"
       ]
     },
     {
@@ -241,18 +288,18 @@
       "category": "characters",
       "mountType": "floor",
       "bounds": [
-        1.9021,
-        2.7096,
-        2.0
+        0.736,
+        1.698,
+        0.4446
       ],
       "customizableMaterials": [
-        "MAT_FACE",
         "MAT_SKIN",
-        "MAT_EMISSIVE",
-        "MAT_ACCENT",
+        "MAT_HAIR",
         "MAT_PRIMARY",
+        "MAT_ACCENT",
         "MAT_PANTS",
-        "MAT_BOOTS"
+        "MAT_BOOTS",
+        "MAT_FACE_ATLAS"
       ],
       "animations": [
         "IdleLook",
@@ -260,6 +307,12 @@
         "PoundDoor",
         "Shamble",
         "SprintLunge"
+      ],
+      "faceExpressions": [
+        "Neutral",
+        "Alert",
+        "Lunge",
+        "PoundDoor"
       ]
     },
     {
@@ -268,9 +321,9 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        1.28,
-        1.095,
-        0.6494
+        1.3,
+        1.138,
+        0.6514
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -286,15 +339,17 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        0.532,
-        0.335,
-        0.385
+        0.556,
+        0.4138,
+        0.384
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT",
         "MAT_STEEL",
-        "MAT_EMISSIVE"
+        "MAT_ACCENT",
+        "MAT_CANISTER",
+        "MAT_EMISSIVE",
+        "MAT_STEW"
       ],
       "animations": []
     },
@@ -304,14 +359,16 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        1.03,
+        1.032,
         1.55,
-        0.41
+        0.412
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_TIN",
+        "MAT_SACK",
         "MAT_ACCENT",
+        "MAT_TIN",
+        "MAT_PRESERVE",
         "MAT_GLASS"
       ],
       "animations": [],
@@ -323,9 +380,9 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        0.98,
-        0.84,
-        1.99
+        0.9858,
+        0.9324,
+        2.008
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -342,7 +399,7 @@
       "bounds": [
         1.1,
         0.48,
-        0.62
+        0.612
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -358,8 +415,8 @@
       "mountType": "floor",
       "bounds": [
         1.65,
-        0.022,
-        2.36
+        0.024,
+        2.44
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -374,12 +431,13 @@
       "mountType": "floor",
       "bounds": [
         1.28,
-        0.515,
+        0.5271,
         0.46
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_TRIM"
       ],
       "animations": []
     },
@@ -389,13 +447,14 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        0.38,
-        0.4802,
-        0.38
+        0.396,
+        0.4825,
+        0.396
       ],
       "customizableMaterials": [
         "MAT_ACCENT",
-        "MAT_PRIMARY"
+        "MAT_PRIMARY",
+        "MAT_TRIM"
       ],
       "animations": [],
       "surfaceY": 0.48
@@ -406,9 +465,9 @@
       "category": "furniture/starter",
       "mountType": "ceiling",
       "bounds": [
-        0.2364,
-        0.4195,
-        0.24
+        0.256,
+        0.423,
+        0.2534
       ],
       "customizableMaterials": [
         "MAT_ACCENT",
@@ -424,13 +483,14 @@
       "category": "furniture/starter",
       "mountType": "tabletop",
       "bounds": [
-        0.2079,
-        0.277,
-        0.2569
+        0.216,
+        0.2784,
+        0.2884
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_WOOD"
       ],
       "animations": []
     },
@@ -440,13 +500,14 @@
       "category": "furniture/starter",
       "mountType": "tabletop",
       "bounds": [
-        0.1881,
-        0.1063,
-        0.199
+        0.198,
+        0.1146,
+        0.2073
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_ACCENT",
+        "MAT_HERB",
         "MAT_WOOD"
       ],
       "animations": []
@@ -457,12 +518,14 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        0.2,
-        0.5025,
-        0.17
+        0.2111,
+        0.5547,
+        0.1762
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
+        "MAT_LABEL",
+        "MAT_BRASS",
         "MAT_ACCENT"
       ],
       "animations": []
@@ -473,13 +536,14 @@
       "category": "furniture/starter",
       "mountType": "floor",
       "bounds": [
-        0.596,
-        0.885,
-        0.638
+        0.584,
+        0.872,
+        0.6402
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_BRASS"
       ],
       "animations": []
     },
@@ -489,7 +553,7 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        0.82,
+        0.8204,
         0.85,
         0.75
       ],
@@ -506,14 +570,15 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        1.6,
+        1.6175,
         0.85,
         0.79
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_ACCENT",
-        "MAT_TRIM"
+        "MAT_TRIM",
+        "MAT_BLANKET"
       ],
       "animations": []
     },
@@ -523,9 +588,9 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        0.9859,
-        1.72,
-        1.99
+        1.0029,
+        1.7707,
+        2.004
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -540,14 +605,16 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        0.96,
+        1.0,
         1.76,
-        0.34
+        0.37
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_ACCENT",
-        "MAT_BOOK2"
+        "MAT_PAGES",
+        "MAT_BOOK2",
+        "MAT_BOOK3"
       ],
       "animations": [],
       "surfaceY": 1.753
@@ -558,15 +625,16 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        0.66,
+        0.68,
         2.285,
-        0.62
+        0.64
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_ACCENT",
-        "MAT_GLASS",
-        "MAT_EMISSIVE"
+        "MAT_BRASS",
+        "MAT_EMISSIVE",
+        "MAT_GLASS"
       ],
       "animations": []
     },
@@ -594,9 +662,9 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        1.01,
-        0.51,
-        0.57
+        1.0566,
+        0.5125,
+        0.5735
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -611,13 +679,14 @@
       "category": "furniture/decor",
       "mountType": "floor",
       "bounds": [
-        1.712,
-        0.032,
-        1.712
+        1.634,
+        0.034,
+        1.634
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_TRIM"
       ],
       "animations": []
     },
@@ -627,9 +696,9 @@
       "category": "furniture/decor",
       "mountType": "wall",
       "bounds": [
-        1.756,
-        1.144,
-        0.08
+        1.76,
+        1.145,
+        0.096
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -646,13 +715,14 @@
       "category": "furniture/decor",
       "mountType": "wall",
       "bounds": [
-        1.8324,
-        0.2418,
-        0.0324
+        1.8378,
+        0.2766,
+        0.0414
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_EMISSIVE"
+        "MAT_EMISSIVE",
+        "MAT_GLASS"
       ],
       "animations": []
     },
@@ -664,10 +734,13 @@
       "bounds": [
         0.56,
         0.74,
-        0.036
+        0.042
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
+        "MAT_MATBOARD",
+        "MAT_SKY",
+        "MAT_SUN",
         "MAT_ACCENT",
         "MAT_GLASS"
       ],
@@ -681,12 +754,16 @@
       "bounds": [
         0.58,
         0.224,
-        0.1425
+        0.1416
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
+        "MAT_BRASS",
         "MAT_GLASS",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_TURMERIC",
+        "MAT_HERB",
+        "MAT_PEPPER"
       ],
       "animations": []
     },
@@ -696,9 +773,9 @@
       "category": "furniture/decor",
       "mountType": "wall",
       "bounds": [
-        0.1871,
-        0.215,
-        0.235
+        0.196,
+        0.263,
+        0.252
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -714,14 +791,15 @@
       "mountType": "tabletop",
       "bounds": [
         0.34,
-        0.4678,
+        0.4875,
         0.2
       ],
       "customizableMaterials": [
+        "MAT_STEEL",
         "MAT_PRIMARY",
+        "MAT_CLOTH",
         "MAT_ACCENT",
-        "MAT_EMISSIVE",
-        "MAT_STEEL"
+        "MAT_EMISSIVE"
       ],
       "animations": []
     },
@@ -731,12 +809,13 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.287,
-        0.365,
-        0.29
+        0.294,
+        0.3688,
+        0.294
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
+        "MAT_BRASS",
         "MAT_ACCENT",
         "MAT_EMISSIVE"
       ],
@@ -748,9 +827,9 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.2372,
-        0.2824,
-        0.2094
+        0.18,
+        0.2016,
+        0.18
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -765,13 +844,14 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.14,
-        0.105,
-        0.096
+        0.1393,
+        0.108,
+        0.0993
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_ACCENT"
+        "MAT_ACCENT",
+        "MAT_FOAM"
       ],
       "animations": []
     },
@@ -781,12 +861,13 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.0945,
-        0.1172,
-        0.096
+        0.102,
+        0.1196,
+        0.102
       ],
       "customizableMaterials": [
         "MAT_GLASS",
+        "MAT_BRASS",
         "MAT_PRIMARY",
         "MAT_EMISSIVE"
       ],
@@ -798,13 +879,14 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.246,
-        0.121,
+        0.2478,
+        0.123,
         0.1997
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
         "MAT_PAGES",
+        "MAT_GOLD",
         "MAT_ACCENT"
       ],
       "animations": [],
@@ -834,9 +916,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        2.7759,
-        5.7188,
-        2.8473
+        2.7838,
+        6.1031,
+        3.1322
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -851,9 +933,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        2.058,
-        4.3772,
-        2.1109
+        2.2149,
+        4.9789,
+        2.1299
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -868,9 +950,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        3.4459,
-        7.0062,
-        3.5345
+        3.988,
+        7.2053,
+        3.4458
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -885,14 +967,14 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        1.55,
+        1.6,
         6.2,
         0.295
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
-        "MAT_SNOW",
         "MAT_ACCENT",
+        "MAT_SNOW",
         "MAT_GLASS"
       ],
       "animations": []
@@ -903,9 +985,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        3.67,
-        0.456,
-        2.28
+        3.3455,
+        0.4567,
+        1.7719
       ],
       "customizableMaterials": [
         "MAT_PRIMARY"
@@ -919,8 +1001,8 @@
       "mountType": "floor",
       "bounds": [
         3.36,
-        0.987,
-        6.04
+        1.0251,
+        6.0
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -936,8 +1018,8 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        3.0627,
-        3.3452,
+        3.14,
+        3.3549,
         6.22
       ],
       "customizableMaterials": [
@@ -953,9 +1035,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        2.55,
-        2.7257,
-        2.2378
+        2.58,
+        2.7332,
+        2.2676
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -972,8 +1054,8 @@
       "mountType": "floor",
       "bounds": [
         2.45,
-        2.63,
-        6.0902
+        2.635,
+        6.0952
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -988,15 +1070,16 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        1.9183,
+        1.9703,
         2.53,
-        3.805
+        4.164
       ],
       "customizableMaterials": [
         "MAT_ACCENT",
         "MAT_PRIMARY",
         "MAT_DARK",
-        "MAT_SNOW"
+        "MAT_SNOW",
+        "MAT_BRASS"
       ],
       "animations": []
     },
@@ -1007,7 +1090,7 @@
       "mountType": "floor",
       "bounds": [
         4.5728,
-        4.025,
+        4.16,
         4.9
       ],
       "customizableMaterials": [
@@ -1024,9 +1107,9 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        0.4727,
-        4.0605,
-        1.0
+        0.48,
+        4.211,
+        1.04
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -1057,8 +1140,8 @@
       "category": "world",
       "mountType": "floor",
       "bounds": [
-        0.18,
-        0.4878,
+        0.192,
+        0.4653,
         0.34
       ],
       "customizableMaterials": [

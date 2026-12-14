@@ -105,9 +105,10 @@ def _create_jagged_pine_bough(name: str, r_outer: float, height: float, loc: tup
     bc.assign_material(bough, mat_needles)
     objs.append(bough)
 
-    # Irregular top-mantle snow blanket conforming to the star lobes
+    # Irregular top-mantle snow blanket with rounded shoulder conforming to the star lobes
     sbm = bmesh.new()
-    s_top = sbm.verts.new((0.0, 0.0, height + 0.025))
+    s_top = sbm.verts.new((0.0, 0.0, height * 0.96))
+    s_mid = []
     s_bot = []
     for i in range(segs):
         a = (2.0 * math.pi * i / segs) + rot_z
@@ -115,11 +116,13 @@ def _create_jagged_pine_bough(name: str, r_outer: float, height: float, loc: tup
         jitter = 1.0 + 0.08 * math.sin(i * 2.3 + seed_off)
         rr = (r_outer * 0.88 if is_tip else r_outer * 0.48) * jitter
         zz = (height * 0.14 if is_tip else height * 0.30)
+        s_mid.append(sbm.verts.new((math.cos(a) * rr * 0.40, math.sin(a) * rr * 0.40, height * 0.72)))
         s_bot.append(sbm.verts.new((math.cos(a) * rr, math.sin(a) * rr, zz)))
     s_ctr = sbm.verts.new((0.0, 0.0, height * 0.25))
     for i in range(segs):
         ni = (i + 1) % segs
-        sbm.faces.new((s_top, s_bot[i], s_bot[ni]))
+        sbm.faces.new((s_top, s_mid[i], s_mid[ni]))
+        sbm.faces.new((s_mid[i], s_bot[i], s_bot[ni], s_mid[ni]))
         sbm.faces.new((s_bot[ni], s_bot[i], s_ctr))
     bmesh.ops.recalc_face_normals(sbm, faces=sbm.faces)
     sm = bpy.data.meshes.new(f"{name}_Snow")

@@ -40,8 +40,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.72,
-        0.3739
+        1.6844,
+        0.2544
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -111,8 +111,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.7045,
-        0.4184
+        1.672,
+        0.2867
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -150,8 +150,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.707,
-        0.355
+        1.674,
+        0.2477
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -189,8 +189,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.766,
-        0.3797
+        1.7213,
+        0.2564
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -227,8 +227,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.6529,
-        0.3612
+        1.6235,
+        0.3038
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -260,8 +260,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.6685,
-        0.4184
+        1.636,
+        0.3154
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -294,8 +294,8 @@
       "mountType": "floor",
       "bounds": [
         0.5186,
-        1.6529,
-        0.3612
+        1.6235,
+        0.3038
       ],
       "customizableMaterials": [
         "MAT_SKIN",
@@ -832,9 +832,9 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.18,
-        0.2016,
-        0.18
+        0.2216,
+        0.2365,
+        0.1932
       ],
       "customizableMaterials": [
         "MAT_PRIMARY",
@@ -849,7 +849,7 @@
       "category": "furniture/decor",
       "mountType": "tabletop",
       "bounds": [
-        0.1393,
+        0.1411,
         0.108,
         0.0993
       ],
@@ -922,7 +922,7 @@
       "mountType": "floor",
       "bounds": [
         2.7838,
-        6.1031,
+        6.0581,
         3.1322
       ],
       "customizableMaterials": [
@@ -939,7 +939,7 @@
       "mountType": "floor",
       "bounds": [
         2.2149,
-        4.9789,
+        4.9339,
         2.1299
       ],
       "customizableMaterials": [
@@ -956,7 +956,7 @@
       "mountType": "floor",
       "bounds": [
         3.988,
-        7.2053,
+        7.1603,
         3.4458
       ],
       "customizableMaterials": [

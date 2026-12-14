@@ -290,8 +290,8 @@ def main():
             gmat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.85
             gp.data.materials.append(gmat)
 
-        # Tighter zoom for characters so they fill the frame clearly
-        zoom = 0.72 if (is_char and mount_type == "floor") else 0.84
+        # Slightly looser zoom so hats/beanies stay cleanly inside character frames
+        zoom = 0.78 if (is_char and mount_type == "floor") else 0.84
 
         # 3/4 view (+X, +Y, +Z in Blender -> front-right 3/4 view since +Y is glTF -Z Forward)
         frame_camera(cam, mn, mx, Vector((0.82, 1.0, 0.42)), zoom_factor=zoom)
@@ -370,8 +370,8 @@ def main():
 
         # Render close-up face expression verification tiles for characters!
         if model_id in ("char_player", "char_survivor_01", "char_zombie_01", "char_survivor_02", "char_survivor_03"):
-            head_mn = Vector((-0.23, -0.22, 1.29))
-            head_mx = Vector((0.23, 0.28, 1.73))
+            head_mn = Vector((-0.18, -0.18, 1.33))
+            head_mx = Vector((0.18, 0.22, 1.69))
             frame_camera(cam, head_mn, head_mx, Vector((0.14, 1.0, 0.06)), zoom_factor=0.72)
             expr_names = sidecar.get(model_id, {}).get("faceExpressions", [])
             if model_id in ("char_survivor_02", "char_survivor_03"):

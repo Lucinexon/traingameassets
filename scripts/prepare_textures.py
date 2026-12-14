@@ -273,9 +273,18 @@ def main():
     build_face_texture(tint_image(human_skin, (1.03, 0.98, 0.95)), "face_surv03_2k", zombie=False, eye_color=(68, 108, 76), size=2048)
     build_face_texture(zombie_skin, "face_zombie_2k", zombie=True, size=2048)
 
-    # 6. Snow & Frost pure snowy texture derived from snow_ballast top highlights
-    snow_bright = tint_image(concrete, (1.18, 1.24, 1.32), sat=0.25, bright=1.75)
-    save_pbr_set("snow_clean_1k", snow_bright, 1024, norm_strength=1.6, base_rough=0.78, rough_var=0.12)
+    # 6. Clean powdery snow & smooth ceramic/linen base (speckle-free subtle multi-scale grain)
+    rng = np.random.default_rng(42)
+    low = rng.normal(0.0, 1.0, (128, 128)).astype(np.float32)
+    hi = rng.normal(0.0, 1.0, (512, 512)).astype(np.float32)
+    low_im = Image.fromarray(np.clip(low * 18 + 128, 0, 255).astype(np.uint8), "L").resize((1024, 1024), Image.Resampling.BICUBIC).filter(ImageFilter.GaussianBlur(radius=14))
+    hi_im = Image.fromarray(np.clip(hi * 10 + 128, 0, 255).astype(np.uint8), "L").resize((1024, 1024), Image.Resampling.BILINEAR).filter(ImageFilter.GaussianBlur(radius=2.5))
+    n_low = (np.array(low_im, dtype=np.float32) - 128.0) * 0.28
+    n_hi = (np.array(hi_im, dtype=np.float32) - 128.0) * 0.16
+    val = np.clip(244.0 + n_low + n_hi, 228.0, 254.0)
+    snow_rgb = np.stack([val * 0.97, val * 0.985, np.clip(val * 1.01, 0, 255)], axis=-1).astype(np.uint8)
+    snow_bright = Image.fromarray(snow_rgb, "RGB")
+    save_pbr_set("snow_clean_1k", snow_bright, 1024, norm_strength=0.9, base_rough=0.72, rough_var=0.06)
 
     print("All textures prepared successfully in", OUT_DIR)
 

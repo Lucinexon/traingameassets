@@ -699,8 +699,8 @@ def create_hair_strand(
     return obj
 
 
-def create_rounded_head(name: str, head_center: tuple, radius: float = 0.155, height: float = 0.295, mat=None):
-    """Creates a smooth, beveled Roblox-inspired rounded cylindrical pill head with clean front curvature."""
+def create_rounded_head(name: str, head_center: tuple, radius: float = 0.106, height: float = 0.228, scale: tuple = (0.98, 0.94, 1.02), mat=None):
+    """Creates a smooth, proportional Roblox-inspired rounded head with clean front curvature."""
     bm = bmesh.new()
     bmesh.ops.create_cone(
         bm,
@@ -717,9 +717,9 @@ def create_rounded_head(name: str, head_center: tuple, radius: float = 0.155, he
     obj = bpy.data.objects.new(name, mesh)
     bpy.context.scene.collection.objects.link(obj)
     obj.location = head_center
-    add_bevel(obj, width=radius * 0.44, segments=7, angle_limit_deg=30.0)
+    add_bevel(obj, width=radius * 0.48, segments=7, angle_limit_deg=30.0)
     apply_modifiers(obj)
-    obj.scale = (1.03, 0.96, 1.0)
+    obj.scale = scale
     bpy.context.view_layer.update()
     bm2 = bmesh.new()
     bm2.from_mesh(obj.data)

@@ -53,8 +53,8 @@ BONE_DEFS = [
     ("Hips", "Root", (0, 0, 0.82), (0, 0, 0.94), (0, -1, 0)),
     ("Spine", "Hips", (0, 0, 0.94), (0, 0, 1.12), (0, -1, 0)),
     ("Chest", "Spine", (0, 0, 1.12), (0, 0, 1.34), (0, -1, 0)),
-    ("Neck", "Chest", (0, 0, 1.34), (0, 0.006, 1.41), (0, -1, 0)),
-    ("Head", "Neck", (0, 0.006, 1.41), (0, 0.006, 1.66), (0, -1, 0)),
+    ("Neck", "Chest", (0, 0, 1.34), (0, 0.005, 1.41), (0, -1, 0)),
+    ("Head", "Neck", (0, 0.005, 1.41), (0, 0.005, 1.64), (0, -1, 0)),
 
     ("Shoulder.L", "Chest", (-0.04, 0, 1.28), (-0.172, 0, 1.27), (0, 0, 1)),
     ("UpperArm.L", "Shoulder.L", (-0.172, 0, 1.27), (-0.206, 0, 1.03), (0, 1, 0)),
@@ -299,6 +299,26 @@ def build_hair_and_headgear(model_id: str, role: str, hat_style: str, variant_id
         ]):
             hair_parts.append(bc.create_hair_strand(f"{model_id}_ZombieStrand_{idx}", sp, segs=10, mat=mat_hair))
 
+    # Proportionally refit all hair and headgear tightly around the smaller head_center
+    bpy.context.view_layer.update()
+    sx_h = (0.106 * 0.98) / (0.155 * 1.03)
+    sy_h = (0.106 * 0.94) / (0.155 * 0.96)
+    sz_h = (0.228 * 1.02) / (0.290 * 1.00)
+    for hp in hair_parts:
+        bm = bmesh.new()
+        bm.from_mesh(hp.data)
+        mw = hp.matrix_world.copy()
+        mw_inv = mw.inverted()
+        for v in bm.verts:
+            wp = mw @ v.co
+            d = wp - hc
+            wp_scaled = Vector((hc.x + d.x * sx_h, hc.y + d.y * sy_h, hc.z + d.z * sz_h))
+            v.co = mw_inv @ wp_scaled
+        bmesh.ops.recalc_face_normals(bm, faces=bm.faces)
+        bm.to_mesh(hp.data)
+        bm.free()
+        bc.uv_box_project(hp, scale=2.0)
+
     return hair_parts
 
 
@@ -346,9 +366,9 @@ def build_stylized_humanoid(
     hy = 0.085 if hunch else 0.0
     hz = -0.036 if hunch else 0.0
 
-    # --- CLASSIC ROUNDED ROBLOX HEAD (1.36 -> 1.65m, centered at 1.50m) ---
-    head_center = Vector((0.0, 0.012 + hy * 1.15, 1.50 + hz))
-    head = bc.create_rounded_head(f"{model_id}_Head", tuple(head_center), radius=0.155, height=0.290, mat=mat_skin)
+    # --- PROPORTIONAL ROUNDED ROBLOX HEAD (1.39 -> 1.63m, centered at 1.508m) ---
+    head_center = Vector((0.0, 0.010 + hy * 1.15, 1.508 + hz))
+    head = bc.create_rounded_head(f"{model_id}_Head", tuple(head_center), radius=0.106, height=0.228, scale=(0.98, 0.94, 1.02), mat=mat_skin)
     tag_part_weights(head, "Head")
     parts.append(head)
 
@@ -375,10 +395,10 @@ def build_stylized_humanoid(
             row=row,
             cell_frac=cell_frac,
             mat=mat_face,
-            z_offset=-0.012,
-            half_angle_deg=47.0,
-            half_height=0.104,
-            offset_normal=0.0024,
+            z_offset=-0.006,
+            half_angle_deg=48.0,
+            half_height=0.082,
+            offset_normal=0.0020,
         )
         f_obj.parent = arm_obj
         f_obj.parent_type = 'BONE'
@@ -397,10 +417,10 @@ def build_stylized_humanoid(
         tag_part_weights(hp, "Head")
         parts.append(hp)
 
-    # --- SLIM NECK & TAILORED COLLAR / SCARF ---
+    # --- SLIM PROPORTIONAL NECK & TAILORED COLLAR / SCARF ---
     neck = create_sculpted_limb_tube(
         f"{model_id}_Neck",
-        [(0, hy * 0.85, 1.31 + hz, 0.056, 0.054), (0, hy * 1.08, 1.42 + hz, 0.052, 0.050)],
+        [(0, hy * 0.85, 1.31 + hz, 0.046, 0.044), (0, hy * 1.06, 1.425 + hz, 0.042, 0.040)],
         mat_skin, segs=18
     )
     tag_part_weights(neck, "Neck", "Head", 1.38 + hz, 0.04)
@@ -408,25 +428,25 @@ def build_stylized_humanoid(
 
     if role != "zombie" or variant_idx == 1:
         scarf = bc.create_torus_ring(
-            f"{model_id}_ScarfCollar", 0.104, 0.034,
-            loc=(0, hy * 0.88, 1.345 + hz),
+            f"{model_id}_ScarfCollar", 0.084, 0.025,
+            loc=(0, hy * 0.88, 1.348 + hz),
             rot=(math.radians(8), 0, 0), segs=26, ring_segs=10, mat=mat_accent
         )
         tag_part_weights(scarf, "Chest", "Neck", 1.37 + hz, 0.04)
         parts.append(scarf)
         if role == "survivor":
-            tail = bc.create_box(f"{model_id}_ScarfTail", (0.072, 0.026, 0.20), (0.058, 0.114 + hy * 0.7, 1.21 + hz), bevel=0.010, mat=mat_accent)
+            tail = bc.create_box(f"{model_id}_ScarfTail", (0.068, 0.024, 0.20), (0.056, 0.112 + hy * 0.7, 1.21 + hz), bevel=0.010, mat=mat_accent)
             tail.rotation_euler = (math.radians(-6), math.radians(6), 0)
             tag_part_weights(tail, "Chest")
             parts.append(tail)
     else:
         for sx in (-1, 1):
-            lapel = bc.create_box(f"{model_id}_TornLapel_{sx}", (0.068, 0.032, 0.085), (sx * 0.072, 0.095 + hy * 0.8, 1.31 + hz), bevel=0.008, mat=mat_coat)
+            lapel = bc.create_box(f"{model_id}_TornLapel_{sx}", (0.062, 0.030, 0.082), (sx * 0.064, 0.092 + hy * 0.8, 1.31 + hz), bevel=0.008, mat=mat_coat)
             lapel.rotation_euler = (math.radians(14), math.radians(sx * 24), 0)
             tag_part_weights(lapel, "Chest")
             parts.append(lapel)
 
-    # --- UNIFORM SLEEK TAILORED TORSO (SINGLE CONTINUOUS LOFTED COAT, z=0.77..1.37) ---
+    # --- UNIFORM SLEEK TAILORED TORSO (SINGLE CONTINUOUS LOFTED COAT, z=0.74..1.36) ---
     w_scale = 0.94 if role == "zombie" else 1.0
     torso_sections = [
         (0, hy * 0.10, 0.74 if role == "survivor" else 0.79, 0.156 * w_scale, 0.098 * w_scale, 2.8),
@@ -434,8 +454,8 @@ def build_stylized_humanoid(
         (0, hy * 0.42, 0.96, 0.136 * w_scale, 0.086 * w_scale, 2.5),  # clean waist taper!
         (0, hy * 0.64, 1.12 + hz * 0.4, 0.150 * w_scale, 0.094 * w_scale, 2.6),
         (0, hy * 0.84, 1.25 + hz * 0.8, 0.165 * w_scale, 0.098 * w_scale, 2.7),
-        (0, hy * 0.92, 1.33 + hz, 0.138 * w_scale, 0.084 * w_scale, 2.4),
-        (0, hy * 0.95, 1.36 + hz, 0.070, 0.066, 2.0),
+        (0, hy * 0.92, 1.33 + hz, 0.134 * w_scale, 0.082 * w_scale, 2.4),
+        (0, hy * 0.95, 1.36 + hz, 0.060, 0.056, 2.0),
     ]
     torso = bc.create_loft_profiles(f"{model_id}_TorsoCoat", torso_sections, segs=28, mat=mat_coat, uv_scale=1.6)
     assign_z_chain_weights(torso, [

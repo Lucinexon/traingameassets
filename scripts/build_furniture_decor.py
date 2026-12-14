@@ -23,25 +23,22 @@ os.makedirs(OUT_DIR, exist_ok=True)
 
 
 def _make_rosette_plant(prefix: str, cx: float, cy: float, cz: float, scale: float, mat_leaf):
-    """Creates crisp stylized layered green plant leaves (never watermelon spheres!)."""
+    """Creates sculpted, gently arched tapered plant leaf blades."""
     objs = []
-    for ring_i, (n_leaves, z_off, tilt_deg, r_off, len_s) in enumerate([
-        (5, 0.015 * scale, 58.0, 0.032 * scale, 1.0),
-        (4, 0.040 * scale, 32.0, 0.020 * scale, 0.78),
+    for ring_i, (n_leaves, z_off, reach, arch_z, leaf_w) in enumerate([
+        (6, 0.006 * scale, 0.072 * scale, 0.036 * scale, 0.017 * scale),
+        (4, 0.018 * scale, 0.048 * scale, 0.056 * scale, 0.014 * scale),
     ]):
         for i in range(n_leaves):
-            ang = (2.0 * math.pi * i / n_leaves) + ring_i * 0.45
-            lx = cx + math.cos(ang) * r_off
-            ly = cy + math.sin(ang) * r_off
-            leaf = bc.create_box(
-                f"{prefix}_L{ring_i}_{i}",
-                (0.055 * scale * len_s, 0.028 * scale * len_s, 0.008 * scale),
-                (lx, ly, cz + z_off),
-                bevel=0.003 * scale,
-                mat=mat_leaf,
-            )
-            leaf.rotation_euler = (0.0, math.radians(-tilt_deg), ang)
-            objs.append(leaf)
+            ang = (2.0 * math.pi * i / n_leaves) + ring_i * 0.52
+            ca, sa = math.cos(ang), math.sin(ang)
+            pts = [
+                (cx + ca * 0.008 * scale, cy + sa * 0.008 * scale, cz + z_off, leaf_w * 0.55, 0.003 * scale),
+                (cx + ca * reach * 0.45, cy + sa * reach * 0.45, cz + z_off + arch_z * 0.85, leaf_w, 0.0035 * scale),
+                (cx + ca * reach * 0.82, cy + sa * reach * 0.82, cz + z_off + arch_z * 0.92, leaf_w * 0.72, 0.0028 * scale),
+                (cx + ca * reach * 1.05, cy + sa * reach * 1.05, cz + z_off + arch_z * 0.62, 0.002 * scale, 0.0015 * scale),
+            ]
+            objs.append(bc.create_hair_strand(f"{prefix}_L{ring_i}_{i}", pts, segs=8, mat=mat_leaf))
     return objs
 
 
@@ -580,13 +577,15 @@ def build_coffee_mug():
     objs.append(bc.create_cylinder("Mug_CoffeeLiquid", 0.041, 0.008, (0, 0, 0.088), segs=22, mat=mat_accent))
     objs.append(bc.create_cylinder("Mug_LatteCrema", 0.022, 0.003, (0, 0, 0.092), segs=16, mat=mat_foam))
     objs.append(bc.create_tube_path("Mug_Handle", [
-        (0.045, 0.0, 0.084, 0.0075),
-        (0.072, 0.0, 0.082, 0.0075),
-        (0.082, 0.0, 0.068, 0.0075),
-        (0.082, 0.0, 0.042, 0.0075),
-        (0.070, 0.0, 0.026, 0.0075),
-        (0.045, 0.0, 0.024, 0.0075),
-    ], segs=12, mat=mat_primary))
+        (0.044, 0.0, 0.084, 0.0072),
+        (0.064, 0.0, 0.085, 0.0072),
+        (0.078, 0.0, 0.076, 0.0072),
+        (0.084, 0.0, 0.060, 0.0072),
+        (0.083, 0.0, 0.042, 0.0072),
+        (0.074, 0.0, 0.029, 0.0072),
+        (0.060, 0.0, 0.024, 0.0072),
+        (0.044, 0.0, 0.024, 0.0072),
+    ], segs=16, mat=mat_primary))
     return bc.export_glb(objs, os.path.join(OUT_DIR, "coffee_mug.glb"), "tabletop", True)
 
 

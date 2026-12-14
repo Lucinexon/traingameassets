@@ -1,6 +1,6 @@
 {
-  "name": "",
-  "description": "",
+  "name": "Winter Rail 3D Asset Studio",
+  "description": "Stylized winter train-survival and interior decoration 3D asset library and manifest.",
   "requestFramePermissions": [],
   "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
 }

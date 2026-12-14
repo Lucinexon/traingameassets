@@ -223,8 +223,8 @@ def make_skin_material(name: str, skin_path: str):
     return mat
 
 
-def make_hair_material(name: str, color: tuple = (0.18, 0.13, 0.10), roughness: float = 0.42):
-    """Smooth silky-matte stylized hair material without noisy fabric bump."""
+def make_hair_material(name: str, color: tuple = (0.18, 0.13, 0.10), roughness: float = 0.72):
+    """Smooth matte stylized hair material without plastic glare or fabric noise."""
     if name in bpy.data.materials:
         return bpy.data.materials[name]
     mat = bpy.data.materials.new(name=name)
@@ -235,7 +235,7 @@ def make_hair_material(name: str, color: tuple = (0.18, 0.13, 0.10), roughness: 
     bsdf.inputs["Roughness"].default_value = roughness
     bsdf.inputs["Metallic"].default_value = 0.0
     if "Specular IOR Level" in bsdf.inputs:
-        bsdf.inputs["Specular IOR Level"].default_value = 0.55
+        bsdf.inputs["Specular IOR Level"].default_value = 0.22
     return mat
 
 
@@ -699,38 +699,27 @@ def create_hair_strand(
     return obj
 
 
-def create_rounded_head(name: str, head_center: tuple, radius: float = 0.106, height: float = 0.228, scale: tuple = (0.98, 0.94, 1.02), mat=None):
-    """Creates a smooth, proportional Roblox-inspired rounded head with clean front curvature."""
-    bm = bmesh.new()
-    bmesh.ops.create_cone(
-        bm,
-        cap_ends=True,
-        cap_tris=False,
-        segments=40,
-        radius1=radius,
-        radius2=radius,
-        depth=height,
-    )
-    mesh = bpy.data.meshes.new(name)
-    bm.to_mesh(mesh)
-    bm.free()
-    obj = bpy.data.objects.new(name, mesh)
-    bpy.context.scene.collection.objects.link(obj)
-    obj.location = head_center
-    add_bevel(obj, width=radius * 0.48, segments=7, angle_limit_deg=30.0)
-    apply_modifiers(obj)
-    obj.scale = scale
-    bpy.context.view_layer.update()
-    bm2 = bmesh.new()
-    bm2.from_mesh(obj.data)
-    bmesh.ops.scale(bm2, vec=obj.scale, verts=bm2.verts)
-    bm2.to_mesh(obj.data)
-    bm2.free()
-    obj.scale = (1.0, 1.0, 1.0)
-    set_smooth(obj, True)
-    uv_box_project(obj, scale=2.0)
-    if mat:
-        assign_material(obj, mat)
+def create_rounded_head(name: str, head_center: tuple, radius: float = 0.092, height: float = 0.214, scale: tuple = (1.0, 1.0, 1.0), mat=None):
+    """
+    Creates a smooth, proportionally sculpted stylized Roblox/comic head
+    with softly tapered jawline, rounded cheeks, and domed cranium (zero cylindrical tin-can walls).
+    """
+    cx, cy, cz = head_center
+    w = radius * scale[0]
+    d = (radius * 1.06) * scale[1]
+    hh = (height * 0.5) * scale[2]
+    sections = [
+        (cx, cy + d * 0.10, cz - hh * 0.96, w * 0.28, d * 0.28, 2.0),
+        (cx, cy + d * 0.08, cz - hh * 0.84, w * 0.62, d * 0.64, 2.1),
+        (cx, cy + d * 0.05, cz - hh * 0.62, w * 0.86, d * 0.88, 2.15),
+        (cx, cy + d * 0.02, cz - hh * 0.30, w * 0.98, d * 0.97, 2.2),
+        (cx, cy + d * 0.00, cz + hh * 0.12, w * 1.00, d * 1.00, 2.2),
+        (cx, cy - d * 0.03, cz + hh * 0.52, w * 0.95, d * 0.96, 2.15),
+        (cx, cy - d * 0.05, cz + hh * 0.78, w * 0.76, d * 0.80, 2.05),
+        (cx, cy - d * 0.06, cz + hh * 0.94, w * 0.42, d * 0.46, 2.0),
+        (cx, cy - d * 0.06, cz + hh * 1.00, w * 0.10, d * 0.12, 2.0),
+    ]
+    obj = create_loft_profiles(name, sections, segs=36, cap_bottom=True, cap_top=True, mat=mat, uv_scale=2.0)
     return obj
 
 

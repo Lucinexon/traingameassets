@@ -290,8 +290,8 @@ def main():
             gmat.node_tree.nodes["Principled BSDF"].inputs["Roughness"].default_value = 0.85
             gp.data.materials.append(gmat)
 
-        # Slightly looser zoom so hats/beanies stay cleanly inside character frames
-        zoom = 0.78 if (is_char and mount_type == "floor") else 0.84
+        # Pull camera slightly further back on tall character rigs so crowns & boots sit cleanly inside frame
+        zoom = 0.94 if (is_char and mount_type == "floor") else 0.86
 
         # 3/4 view (+X, +Y, +Z in Blender -> front-right 3/4 view since +Y is glTF -Z Forward)
         frame_camera(cam, mn, mx, Vector((0.82, 1.0, 0.42)), zoom_factor=zoom)
@@ -333,11 +333,11 @@ def main():
             bpy.ops.render.render(write_still=True)
 
         elif model_id in ("char_player", "char_survivor_01", "char_zombie_01"):
-            frame_camera(cam, mn, mx, Vector((0.0, 1.15, 0.14)), zoom_factor=0.72)
+            frame_camera(cam, mn, mx, Vector((0.0, 1.15, 0.14)), zoom_factor=0.96)
             scene.render.filepath = os.path.join(tiles_dir, f"characters__{model_id}__front.png")
             bpy.ops.render.render(write_still=True)
 
-            frame_camera(cam, mn, mx, Vector((0.0, -1.15, 0.18)), zoom_factor=0.72)
+            frame_camera(cam, mn, mx, Vector((0.0, -1.15, 0.18)), zoom_factor=0.96)
             scene.render.filepath = os.path.join(tiles_dir, f"characters__{model_id}__back.png")
             bpy.ops.render.render(write_still=True)
 
@@ -349,7 +349,7 @@ def main():
             }
             for idx_p, (clip_n, fr) in enumerate(pose_map[model_id]):
                 activate_nla_pose(imported, clip_n, frame=fr)
-                frame_camera(cam, mn, mx, Vector((0.82, 1.0, 0.32)), zoom_factor=0.78)
+                frame_camera(cam, mn, mx, Vector((0.82, 1.0, 0.32)), zoom_factor=0.98)
                 if idx_p == 0:
                     scene.render.filepath = os.path.join(tiles_dir, f"characters__{model_id}__{clip_n}.png")
                     bpy.ops.render.render(write_still=True)
@@ -370,9 +370,9 @@ def main():
 
         # Render close-up face expression verification tiles for characters!
         if model_id in ("char_player", "char_survivor_01", "char_zombie_01", "char_survivor_02", "char_survivor_03"):
-            head_mn = Vector((-0.18, -0.18, 1.33))
-            head_mx = Vector((0.18, 0.22, 1.69))
-            frame_camera(cam, head_mn, head_mx, Vector((0.14, 1.0, 0.06)), zoom_factor=0.72)
+            head_mn = Vector((-0.16, -0.16, 1.38))
+            head_mx = Vector((0.16, 0.18, 1.72))
+            frame_camera(cam, head_mn, head_mx, Vector((0.14, 1.0, 0.06)), zoom_factor=0.78)
             expr_names = sidecar.get(model_id, {}).get("faceExpressions", [])
             if model_id in ("char_survivor_02", "char_survivor_03"):
                 expr_names = [e for e in expr_names if e in ("Neutral", "Happy")]
